@@ -198,8 +198,10 @@
   function photoHtml(key) {
     if (!key) return '';
     const c = PHOTO_CREDITS[key] || {};
-    return `<figure class="snap"><img src="img/fotos/${key}.jpg" alt="" loading="lazy">
-      <figcaption><a href="${c.url}" target="_blank" rel="noopener">Foto: ${c.author} · ${c.license}</a></figcaption></figure>`;
+    const caption = c.own ? 'Foto nuestra 📸'
+      : `<a href="${c.url}" target="_blank" rel="noopener">Foto: ${c.author} · ${c.license}</a>`;
+    return `<figure class="snap"><img src="img/fotos/${key}.jpg?v=2" alt="" loading="lazy">
+      <figcaption>${caption}</figcaption></figure>`;
   }
 
   // Logo, insignia o foto de cada opción; si no hay, el emoji de siempre.

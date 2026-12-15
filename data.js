@@ -236,11 +236,7 @@ const PHOTO_CREDITS = {
   "manolo": {"author": "Manolo Bakes", "license": "manolobakes.com", "url": "https://manolobakes.com"},
   "sangines": {"author": "Chocolatería San Ginés", "license": "chocolateriasangines.com", "url": "https://chocolateriasangines.com"},
   "mallorquina": {"author": "Tamorlan", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Tocinillos_de_cielo-_(La_Mallorquina).jpg"},
-  "eci": {
-    "author": "Zarateman",
-    "license": "CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Madrid_-_El_Corte_Ingl%C3%A9s_Castellana_1.jpg"
-  },
+  "eci": {"own": true},
   "mercadillo": {
     "author": "Enrique Dans",
     "license": "CC BY 2.0",
@@ -301,5 +297,5 @@ const PHOTO_CREDITS = {
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Patio_de_butacas..jpg"
   },
-  "hipnotico": {"author": "Hipnótico", "license": "Fever", "url": "https://feverup.com/m/654588"}
+  "hipnotico": {"own": true}
 };
