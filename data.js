@@ -16,11 +16,11 @@ const STEPS = [
     id: 'salida', time: '08:15', emoji: '🚗', x: 955, y: 950,
     title: 'Salimos hacia Madrid',
     place: 'Villarejo de Salvanés → Metro Rivas Futura (L9)',
-    desc: 'Coche hasta Rivas Futura y de ahí en metro. Calculad una hora larga hasta Nuevos Ministerios.',
+    desc: 'Coche hasta Rivas Futura y de ahí en metro. Calcula una hora larga hasta Nuevos Ministerios.',
     tips: [
       'L9 dirección Madrid (según el día toca cambiar de tren en Puerta de Arganda), cambio en Avenida de América a la L6 y bajada en Nuevos Ministerios.',
-      'Rivas no está en la zona A: sacad billete combinado o un abono que cubra la zona B1.',
-      'Dejad el coche cerca de la estación: a la vuelta el Uber os deja ahí.',
+      'Rivas no está en la zona A: saca billete combinado o un abono que cubra la zona B1.',
+      'Dejamos el coche cerca de la estación: a la vuelta el Uber nos deja ahí.',
     ],
   },
   {
@@ -37,7 +37,7 @@ const STEPS = [
     title: 'Mercadillo navideño de Nuevos Ministerios',
     place: 'Explanada de El Corte Inglés de Castellana',
     desc: 'Abre justo a las 12:00 y es el mercadillo más gastronómico de Madrid: food trucks, casetas de regalos y espectáculo de luces. Buen sitio para un aperitivo antes de bajar al centro.',
-    tips: ['Entrada libre.', 'El estadio Bernabéu queda a 10 minutos andando, por si os apetece una foto.'],
+    tips: ['Entrada libre.', 'El estadio Bernabéu queda a 10 minutos andando, por si te apetece una foto.'],
   },
   {
     id: 'mercado2', time: '13:15', emoji: '🎄', choice: true,
@@ -88,7 +88,7 @@ const STEPS = [
         id: 'kagura', emoji: '🍜', x: 370, y: 590, price: '$$', type: 'Asiática',
         logo: 'img/logos/kagura.png',
         name: 'Ramen Kagura', place: 'C/ de las Fuentes, 1 (Ópera)',
-        blurb: 'Ramen japonés con muy buenas reseñas. Suele haber cola: apuntaos nada más llegar.',
+        blurb: 'Ramen japonés con muy buenas reseñas. Suele haber cola: apúntate nada más llegar.',
       },
       {
         id: 'botin', emoji: '🍖', x: 396, y: 662, price: '$$$', type: 'Castiza',
@@ -122,7 +122,7 @@ const STEPS = [
         id: 'circulo', emoji: '🏙️', x: 598, y: 542, tag: 'Con entrada', place: 'C/ de Alcalá, 42',
         photo: 'circulo',
         name: 'Azotea del Círculo de Bellas Artes',
-        blurb: 'Vistas de 360° sobre Gran Vía y el edificio Metrópolis, con algo de beber. Se paga entrada: mirad horario y precio antes.',
+        blurb: 'Vistas de 360° sobre Gran Vía y el edificio Metrópolis, con algo de beber. Se paga entrada: mira horario y precio antes.',
         how: '25 min andando o metro de Ópera a Sevilla.',
       },
     ],
@@ -207,8 +207,8 @@ const STEPS = [
     photo: 'reyleon',
     title: 'El Rey León',
     place: 'Teatro Lope de Vega · Gran Vía, 55',
-    desc: 'Las entradas ya están compradas. Llegad sobre las 20:30 para entrar sin prisas. Dura unas dos horas y media con el descanso.',
-    tips: ['Llevad las entradas descargadas en el móvil.'],
+    desc: 'Las entradas ya están compradas. Llegamos sobre las 20:30 para entrar sin prisas. Dura unas dos horas y media con el descanso.',
+    tips: ['Lleva las entradas descargadas en el móvil.'],
   },
   {
     id: 'hipnotico', time: '23:45', emoji: '🌀', x: 751, y: 233,
@@ -217,7 +217,7 @@ const STEPS = [
     place: 'Paseo de la Castellana, 43',
     desc: 'Cena con espectáculo y cocina mediterránea. Al salir del teatro, Uber hasta la Castellana (10-15 min): pedidlo nada más acabar la función, porque a esa hora sale toda Gran Vía a la vez.',
     tips: [
-      'Piden ir smart casual: si vais todo el día en zapatillas, llevad algo para cambiaros.',
+      'Piden ir smart casual: si vas todo el día en zapatillas, lleva algo para cambiarte.',
       'El Uber pasa por Cibeles iluminada.',
     ],
   },
