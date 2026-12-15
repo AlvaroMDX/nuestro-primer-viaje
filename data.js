@@ -176,6 +176,7 @@ const STEPS = [
         logo: 'img/logos/starbucks.png',
         name: 'Starbucks', place: 'Hay varios por Gran Vía y Fuencarral',
         blurb: 'Un café de Navidad para entrar en calor antes de las tiendas.',
+        carta: [{ src: 'starbucks-1', cap: 'Gingerbread Latte' }, { src: 'starbucks-2', cap: 'Chocolate caliente' }, { src: 'starbucks-3', cap: 'Hojaldre árbol de Navidad' }, { src: 'starbucks-4', cap: 'Cruffin de pistacho' }],
       },
       {
         id: 'manolo', emoji: '🥐', x: 624, y: 327, tag: 'Manolitos',
@@ -191,6 +192,7 @@ const STEPS = [
         logo: 'img/logos/sangines.png',
         name: 'Chocolatería San Ginés', place: 'Pasadizo de San Ginés, 5',
         blurb: 'Chocolate con churros desde 1894, en un pasadizo junto a Sol. Hay cola, pero va rápida.',
+        carta: [{ src: 'sangines-1', cap: 'Chocolate con churros' }, { src: 'sangines-2', cap: 'Merienda en la terraza' }, { src: 'sangines-3', cap: 'El salón por dentro' }],
       },
       {
         id: 'mallorquina', emoji: '🍰', x: 494, y: 560, tag: 'Pastelería de 1894',
@@ -198,6 +200,7 @@ const STEPS = [
         badge: { text: 'La<br>Mallor&shy;quina', bg: '#1f4e79', fg: '#f6e7c1' },
         name: 'La Mallorquina', place: 'Puerta del Sol, 8',
         blurb: 'La pastelería de toda la vida en Sol: napolitanas recién hechas y salón de té arriba, con vistas a la plaza.',
+        carta: [{ src: 'mallorquina-1', cap: 'Napolitana de crema' }, { src: 'mallorquina-2', cap: 'Napolitana de chocolate' }, { src: 'mallorquina-3', cap: 'Milhojas' }, { src: 'mallorquina-4', cap: 'Roscón de Reyes' }],
       },
     ],
   },
@@ -207,7 +210,7 @@ const STEPS = [
     title: 'Calle Fuencarral',
     place: 'De Gran Vía hacia Tribunal',
     desc: 'Tiendas de ropa y zapatillas, con Malasaña a un lado y Chueca al otro. Las tiendas suelen cerrar sobre las 21:00, así que es buen momento.',
-    tips: ['A las 20:35 hay que bajar hacia el teatro: son 10 minutos andando.'],
+    tips: ['Yuxus está en Fuencarral, 74, casi llegando a Tribunal.', 'A las 20:35 hay que bajar hacia el teatro: son 10 minutos andando.'],
   },
   {
     id: 'reyleon', time: '21:00', emoji: '🦁', x: 362, y: 444,
