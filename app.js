@@ -12,6 +12,7 @@
   const gStrings = $('#strings');
   const gGhosts = $('#ghosts');
   const gPins = $('#pins');
+  const gXmas = $('#xmas');
   const card = $('#card');
   const prevBtn = $('#prev');
   const nextBtn = $('#next');
@@ -216,6 +217,17 @@
     return `<div class="stamp" aria-hidden="true"><b>${s.time}</b><small>26 dic</small></div>`;
   }
 
+  function cartaStrip(o) {
+    if (!o.carta) return '';
+    return `<span class="carta-strip" aria-hidden="true">${o.carta.map((c) => `<img src="img/carta/${c.src}.jpg" alt="" loading="lazy">`).join('')}</span>`;
+  }
+
+  function cartaGallery(o) {
+    if (!o || !o.carta) return '';
+    return `<div class="carta-gal"><p class="carta-title">De la carta</p><div class="carta-row">${o.carta.map((c) =>
+      `<button type="button" class="carta-thumb" data-src="img/carta/${c.src}.jpg" data-cap="${c.cap}"><img src="img/carta/${c.src}.jpg" alt="">${c.cap}</button>`).join('')}</div></div>`;
+  }
+
   function optionHtml(s, o) {
     const chosen = state.choices[s.id] === o.id;
     const meta = [o.price && `<span class="price">${o.price}</span>`, o.type, o.tag].filter(Boolean).join(' · ');
@@ -224,6 +236,7 @@
       <span class="name">${o.name}${chosen ? ' <span aria-hidden="true">📍</span>' : ''}</span>
       <span class="meta">${meta}${o.place ? ` · ${o.place}` : ''}</span>
       <span class="blurb">${o.blurb}</span>
+      ${cartaStrip(o)}
       ${o.how ? `<span class="how">🚇 ${o.how}</span>` : ''}
     </button>`;
   }
@@ -243,12 +256,13 @@
       const chosen = resolve(i);
       html += `<h2>${s.emoji} ${chosen ? chosen.name : s.title}</h2>
         ${chosen && chosen.photo ? photoHtml(chosen.photo) : ''}
+        ${cartaGallery(chosen)}
         <p class="question">${s.question}</p>
         ${s.filters ? filtersHtml(s) : ''}
         <div class="options">${visibleOptions(s).map((o) => optionHtml(s, o)).join('')}</div>
         ${visibleOptions(s).length === 0 ? '<p class="pick-hint">Ninguna opción con esos filtros.</p>' : ''}
         ${s.note ? `<p class="choice-note">${s.note}</p>` : ''}
-        ${chosen ? '' : '<p class="pick-hint">Elegid una opción aquí o tocando su marca en el mapa.</p>'}`;
+        ${chosen ? '' : '<p class="pick-hint">Elige una opción aquí o tocando su marca en el mapa.</p>'}`;
     } else {
       html += `<h2>${s.emoji} ${s.title}</h2>
         ${photoHtml(s.photo)}
@@ -265,6 +279,8 @@
     }
 
     card.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => choose(s, b.dataset.opt)));
+    card.querySelectorAll('.carta-thumb').forEach((b) => b.addEventListener('click', () =>
+      openPhoto(b.dataset.src, b.dataset.cap, resolve(i)?.name || '')));
     card.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
       const set = state.filters[b.dataset.group];
       if (set.has(b.dataset.val)) set.delete(b.dataset.val); else set.add(b.dataset.val);
@@ -301,7 +317,9 @@
     const focusedOpt = document.activeElement?.dataset?.opt;
     state.choices[s.id] = optId;
     go(idx, { enter: false, camDur: 900 });
-    if (focusedOpt) card.querySelector(`.option[data-opt="${optId}"]`)?.focus();
+    if (focusedOpt) card.querySelector(`.option[data-opt="${optId}"]`)?.focus({ preventScroll: true });
+    // Sube la tarjeta para que se vea la foto o la carta de lo elegido.
+    card.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
   // ---------- Final, QR y PDF ----------
@@ -530,7 +548,41 @@
   $('#dedicationText').textContent = TRIP.dedication;
   $('#dedicationSign').textContent = TRIP.signature;
 
+  // ---------- Foto en grande ----------
+  const photoBox = $('#photoBox');
+  let photoReturn = null;
+  function openPhoto(src, title, text) {
+    photoReturn = document.activeElement;
+    $('#pbImg').src = src;
+    $('#pbTitle').textContent = title;
+    $('#pbText').textContent = text;
+    photoBox.hidden = false;
+    $('#pbClose').focus();
+  }
+  function closePhoto() {
+    photoBox.hidden = true;
+    photoReturn?.focus?.();
+  }
+  $('#pbClose').addEventListener('click', closePhoto);
+  photoBox.addEventListener('click', (e) => { if (e.target === photoBox) closePhoto(); });
+
+  // ---------- Navidad en el mapa ----------
+  gXmas.innerHTML = XMAS.map((x) => `<g class="xmas" data-id="${x.id}" transform="translate(${x.x} ${x.y})" tabindex="0" role="button" aria-label="${x.name}">
+      <title>${x.name}</title><circle class="xmas-glow" r="18"/>
+      <circle class="xmas-dot" r="13" fill="#1d5a3a" stroke="#f3c64a" stroke-width="2.5"/>
+      <text y="5" text-anchor="middle" font-size="14">🎄</text></g>`).join('');
+  const openXmas = (g) => {
+    const x = XMAS.find((v) => v.id === g.dataset.id);
+    openPhoto(`img/navidad/${x.id}.jpg`, x.name, x.text);
+  };
+  gXmas.addEventListener('click', (e) => { const g = e.target.closest('.xmas'); if (g) openXmas(g); });
+  gXmas.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.xmas');
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openXmas(g); }
+  });
+
   document.addEventListener('keydown', (e) => {
+    if (!photoBox.hidden) { if (e.key === 'Escape') closePhoto(); return; }
     if (!$('#lock').hidden) return;
     if (!$('#intro').hidden) { if (e.key === 'Enter') start(); return; }
     if (!$('#finale').hidden) { if (e.key === 'Escape') $('#finale').hidden = true; return; }

@@ -71,30 +71,35 @@ const STEPS = [
         logo: 'img/logos/fiveguys.svg',
         name: 'Five Guys Gran Vía', place: 'Gran Vía, 44',
         blurb: 'Hamburguesas y patatas a lo grande, en plena Gran Vía. Sin reserva y rápido.',
+        carta: [{ src: 'fiveguys-1', cap: 'Hamburguesa con queso' }, { src: 'fiveguys-2', cap: 'Hamburguesa, patatas y batido' }],
       },
       {
         id: 'casarua', emoji: '🥖', x: 398, y: 634, price: '$', type: 'Castiza',
         badge: { text: 'Casa<br>Rúa', bg: '#f4d35e', fg: '#7a1f12' },
         name: 'Casa Rúa', place: 'C/ Ciudad Rodrigo, 3',
         blurb: 'El bocadillo de calamares de toda la vida, pegado a la Plaza Mayor. Barato y rápido, en barra.',
+        carta: [{ src: 'casarua-1', cap: 'Bocadillo de calamares' }, { src: 'casarua-2', cap: 'Calamares y caña' }],
       },
       {
         id: 'sanmiguel', emoji: '🫒', x: 374, y: 618, price: '$$', type: 'Mediterránea',
         logo: 'img/logos/sanmiguel.png',
         name: 'Mercado de San Miguel', place: 'Plaza de San Miguel',
         blurb: 'Mercado de hierro y cristal lleno de puestos: croquetas, jamón, ostras, pinchos. Se pica de varios sitios.',
+        carta: [{ src: 'sanmiguel-1', cap: 'Banderillas' }, { src: 'sanmiguel-2', cap: 'Montaditos' }],
       },
       {
         id: 'kagura', emoji: '🍜', x: 370, y: 590, price: '$$', type: 'Asiática',
         logo: 'img/logos/kagura.png',
         name: 'Ramen Kagura', place: 'C/ de las Fuentes, 1 (Ópera)',
         blurb: 'Ramen japonés con muy buenas reseñas. Suele haber cola: apúntate nada más llegar.',
+        carta: [{ src: 'kagura-1', cap: 'Sukiyaki miso ramen' }, { src: 'kagura-2', cap: 'Sukiyaki aburasoba' }, { src: 'kagura-3', cap: 'Sukiyaki tantan' }],
       },
       {
         id: 'botin', emoji: '🍖', x: 396, y: 662, price: '$$$', type: 'Castiza',
         badge: { text: 'Botín<br><small>1725</small>', bg: '#5b1a14', fg: '#f3d9a4' },
         name: 'Restaurante Botín', place: 'C/ de Cuchilleros, 17',
         blurb: 'El restaurante más antiguo del mundo según el Guinness (1725). Cochinillo y cordero asado. Hay que reservar.',
+        carta: [{ src: 'botin-1', cap: 'Cochinillo asado' }, { src: 'botin-2', cap: 'Tuna en el comedor' }],
       },
     ],
   },
@@ -299,3 +304,25 @@ const PHOTO_CREDITS = {
   },
   "hipnotico": {"own": true}
 };
+
+// Sitios con decoración de Navidad que se pueden tocar en el mapa.
+const XMAS = [
+  { id: 'arbol-sol', x: 506, y: 600, name: 'Árbol de la Puerta del Sol',
+    text: 'El árbol gigante de luces junto al reloj de las campanadas. Pasamos por aquí a las 18:45, ya de noche.' },
+  { id: 'cortylandia', x: 462, y: 540, name: 'Cortylandia',
+    text: 'La fachada de El Corte Inglés de Preciados llena de muñecos que cantan. Pilla de camino entre Gran Vía y Sol.' },
+  { id: 'hermes-canalejas', x: 540, y: 553, name: 'Hermès en Canalejas',
+    text: 'La fachada del Four Seasons, donde está Hermès, se convierte en un árbol de luces enorme. Está en Alcalá, entre Sol y Cibeles.' },
+  { id: 'alcala', x: 628, y: 520, name: 'Luces de la calle Alcalá',
+    text: 'El tramo de luces más bonito de Madrid, de Sol a Cibeles. Lo hacemos andando.' },
+  { id: 'cibeles', x: 706, y: 494, name: 'Palacio de Cibeles',
+    text: 'El Ayuntamiento iluminado en dorado. Aquí se encienden las luces de Navidad de Madrid cada año.' },
+  { id: 'belen-puerta-alcala', x: 792, y: 524, name: 'Belén de la Puerta de Alcalá',
+    text: 'La Puerta de Alcalá en azul, con un belén de vidriera al lado.' },
+  { id: 'gran-via', x: 392, y: 468, name: 'Gran Vía',
+    text: 'Gran Vía con sus luces de Navidad cuando cae la tarde.' },
+  { id: 'plaza-mayor', x: 428, y: 628, name: 'Mercado de Navidad',
+    text: 'Las casetas rojas de la Plaza Mayor y el árbol de luces en el centro.' },
+  { id: 'calle-mayor', x: 336, y: 588, name: 'Calle Mayor',
+    text: 'Las calles que llegan a la Plaza Mayor estrenan este año luces dibujadas por niños de colegios de Madrid.' },
+];

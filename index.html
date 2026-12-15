@@ -28,9 +28,11 @@
                aria-label="Mapa ilustrado de Madrid con el recorrido del viaje">
             <g id="base"></g>
             <g id="strings"></g>
+            <g id="xmas"></g>
             <g id="ghosts"></g>
             <g id="pins"></g>
           </svg>
+          <p class="xmas-hint" aria-hidden="true">🎄 Toca los arbolitos: luces de Navidad</p>
           <button id="zoomOut" class="map-btn" type="button" aria-label="Ver el mapa entero">⤢ Ver todo</button>
         </div>
       </div>
@@ -73,6 +75,13 @@
     </div>
   </section>
 
+  <div id="photoBox" class="photo-box" hidden role="dialog" aria-modal="true" aria-labelledby="pbTitle">
+    <figure class="pb-card">
+      <button id="pbClose" class="pb-close" type="button" aria-label="Cerrar">✕</button>
+      <img id="pbImg" alt="">
+      <figcaption><h3 id="pbTitle"></h3><p id="pbText"></p></figcaption>
+    </figure>
+  </div>
   <img id="peekTicket" class="peek-ticket" src="img/pista-billete.png" alt="" aria-hidden="true" hidden>
   <section id="lock" class="overlay lock" hidden aria-labelledby="lockTitle">
     <div class="lock-card">
