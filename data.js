@@ -166,27 +166,31 @@ const STEPS = [
     options: [
       {
         id: 'starbucks', emoji: '☕', x: 500, y: 486, tag: 'Lo de siempre',
+        photo: 'starbucks',
         logo: 'img/logos/starbucks.png',
         name: 'Starbucks', place: 'Hay varios por Gran Vía y Fuencarral',
         blurb: 'Un café de Navidad para entrar en calor antes de las tiendas.',
       },
       {
         id: 'manolo', emoji: '🥐', x: 624, y: 327, tag: 'Manolitos',
+        photo: 'manolo',
         logo: 'img/logos/manolo.png',
         name: 'Manolo Bakes', place: 'Plaza de Santa Bárbara, 4',
         blurb: 'Los manolitos, mini cruasanes que se venden al peso. Este local tiene un 8,7 con más de 5.000 reseñas.',
       },
       {
         id: 'sangines', emoji: '🍫', x: 414, y: 576, tag: 'Churros',
+        photo: 'sangines',
         logo: 'img/logos/sangines.png',
         name: 'Chocolatería San Ginés', place: 'Pasadizo de San Ginés, 5',
         blurb: 'Chocolate con churros desde 1894, en un pasadizo junto a Sol. Hay cola, pero va rápida.',
       },
       {
-        id: 'framboise', emoji: '🍰', x: 634, y: 392, tag: 'Pastelería',
-        badge: { text: 'Mamá<br>Fram&shy;boise', bg: '#f7c6d0', fg: '#8a1538' },
-        name: 'Mamá Framboise', place: 'C/ Fernando VI, 23 (Chueca)',
-        blurb: 'Pastelería francesa con tartas y macarons, buena para sentarse un rato.',
+        id: 'mallorquina', emoji: '🍰', x: 494, y: 560, tag: 'Pastelería de 1894',
+        photo: 'mallorquina',
+        badge: { text: 'La<br>Mallor&shy;quina', bg: '#1f4e79', fg: '#f6e7c1' },
+        name: 'La Mallorquina', place: 'Puerta del Sol, 8',
+        blurb: 'La pastelería de toda la vida en Sol: napolitanas recién hechas y salón de té arriba, con vistas a la plaza.',
       },
     ],
   },
@@ -228,6 +232,10 @@ const STEPS = [
 
 // Fotos reales de Wikimedia Commons, con su autor y licencia.
 const PHOTO_CREDITS = {
+  "starbucks": {"author": "FDV", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Starbucks-madrid-alcala.jpg"},
+  "manolo": {"author": "Manolo Bakes", "license": "manolobakes.com", "url": "https://manolobakes.com"},
+  "sangines": {"author": "Chocolatería San Ginés", "license": "chocolateriasangines.com", "url": "https://chocolateriasangines.com"},
+  "mallorquina": {"author": "Tamorlan", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Tocinillos_de_cielo-_(La_Mallorquina).jpg"},
   "eci": {
     "author": "Zarateman",
     "license": "CC0",
@@ -293,9 +301,5 @@ const PHOTO_CREDITS = {
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Patio_de_butacas..jpg"
   },
-  "hipnotico": {
-    "author": "Enrique Dans",
-    "license": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Paseo_de_la_Castellana_(Madrid)_04.jpg"
-  }
+  "hipnotico": {"author": "Hipnótico", "license": "Fever", "url": "https://feverup.com/m/654588"}
 };
