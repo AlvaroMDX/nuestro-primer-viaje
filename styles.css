@@ -345,19 +345,40 @@ body.summary .controls, body.summary .progress, body.summary #zoomOut { display:
 
 /* ---------- Móvil ---------- */
 @media (max-width: 860px) {
-  body { overflow: auto; }
-  .app { height: auto; min-height: 100vh; }
-  .topbar { padding: 12px 16px 2px; }
-  .stage { grid-template-columns: 1fr; padding: 8px 16px 20px; gap: 18px; }
-  .board { height: 58vh; }
-  body.summary .stage { grid-template-columns: 1fr; }
+  /* Recorrido: pantalla fija tipo app, mapa arriba y tarjeta con scroll propio debajo. */
+  .topbar { padding: 10px 16px 0; }
+  .brand { font-size: 1.35rem; }
+  .brand-sub { display: none; }
+  .stage { grid-template-columns: 1fr; grid-template-rows: 40% minmax(0, 1fr); padding: 6px 12px 10px; gap: 12px; }
+  .board { min-height: 0; }
+  .paper { transform: none; }
+  .panel { gap: 8px; }
+  .progress { font-size: .95rem; }
+  .card { padding: 18px 14px 16px 44px; transform: none; }
+  .card.enter { animation-name: cardInFlat; }
+  @keyframes cardInFlat { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .card h2 { font-size: 1.4rem; }
+  .card .place { font-size: 1.05rem; }
+  .card p.desc { font-size: .97rem; }
+  .stamp { width: 66px; height: 66px; margin: -6px -4px 6px 8px; }
+  .stamp b { font-size: 1.1rem; }
+  .stamp small { font-size: .5rem; }
+  .map-btn { right: 10px; top: 10px; padding: 5px 11px; font-size: .78rem; }
+  .tape { width: 80px; height: 22px; }
+  .controls { flex: none; }
+  .controls .btn { padding-top: 11px; padding-bottom: 11px; }
+
+  /* Resumen del QR: página normal con scroll. */
+  body.summary { overflow: auto; }
+  body.summary .app { height: auto; min-height: 100vh; }
+  body.summary .stage { grid-template-rows: none; padding: 8px 16px 20px; gap: 18px; }
   body.summary .board { height: auto; aspect-ratio: 1; }
-  .card { padding: 20px 16px 18px 48px; overflow: visible; }
+  body.summary .card { overflow: visible; }
+  body.summary .brand-sub { display: block; }
   .card { background:
     linear-gradient(90deg, transparent 32px, rgba(200, 16, 46, .35) 32px 34px, transparent 34px),
     repeating-linear-gradient(180deg, transparent 0 27px, rgba(80, 130, 170, .16) 27px 28px),
     var(--card); }
-  .controls { position: sticky; bottom: 10px; }
   .ticket { flex-direction: column; }
   .ticket-main { border-radius: 16px 16px 0 0; padding: 26px 22px; background-image: none; }
   .ticket-stub { width: auto; flex-direction: row; border-radius: 0 0 16px 16px; border-left: 0; border-top: 3px dashed rgba(255, 255, 255, .7); }
