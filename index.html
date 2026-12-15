@@ -52,7 +52,7 @@
   <section id="intro" class="overlay intro" aria-labelledby="introTitle">
     <div class="ticket">
       <div class="ticket-main">
-        <p class="ticket-kicker">Billete para dos · ida y vuelta</p>
+        <p class="ticket-kicker">Billete para dos</p>
         <h2 id="introTitle" class="ticket-title">Nuestro primer viaje</h2>
         <p class="ticket-names">Ainhoa <span>&amp;</span> Álvaro</p>
         <dl class="ticket-meta">
@@ -65,6 +65,7 @@
         <button id="start" class="btn primary big" type="button">Empezar el viaje ✦</button>
       </div>
       <div class="ticket-stub" aria-hidden="true">
+        <figure class="polaroid stub-photo"><img src="foto.jpg" alt=""></figure>
         <span class="stub-label">Asiento</span>
         <span class="stub-seat">A & Á</span>
         <span class="barcode"></span>
@@ -79,6 +80,7 @@
         <rect x="8" y="40" width="64" height="50" rx="10" fill="#d7263d" stroke="#3b2a1a" stroke-width="4"/>
         <path d="M 40 54 a 6 6 0 0 1 3 11 L 45 76 L 35 76 L 37 65 a 6 6 0 0 1 3 -11 Z" fill="#3b2a1a"/>      </svg>
       <p class="ticket-kicker">Algo se está preparando</p>
+      <figure class="polaroid lock-photo"><img src="foto.jpg" alt="Ainhoa y Álvaro riéndose en una cena"><figcaption>nosotros ♥</figcaption></figure>
       <h2 id="lockTitle" class="lock-title">Nuestro primer viaje</h2>
       <p class="ticket-names">Ainhoa <span>&amp;</span> Álvaro</p>
       <p class="lock-text">Esto se abre el <b>25 de diciembre a las 17:00</b>. Hasta entonces, paciencia ✦</p>
@@ -88,13 +90,15 @@
         <div><b id="cdM">00</b><span>min</span></div>
         <div><b id="cdS">00</b><span>seg</span></div>
       </div>
-      <p class="lock-hint">Pista: Madrid, ida y vuelta, en el mismo día.</p>
+      <button id="peekBtn" class="btn ghost peek-btn" type="button">🔍 Pista</button>
+      <p id="peekLeft" class="lock-hint">Tienes 3 pistas: cada una enseña un trocito durante unos segundos.</p>
     </div>
   </section>
 
   <section id="finale" class="overlay finale" hidden aria-labelledby="finaleTitle">
     <div class="hearts" aria-hidden="true"></div>
     <div id="dedicationCard" class="letter">
+      <figure class="polaroid letter-photo"><img src="foto.jpg" alt="Ainhoa y Álvaro riéndose en una cena"><figcaption>26 · 12 · 2026</figcaption></figure>
       <p class="ticket-kicker">Para Ainhoa</p>
       <blockquote id="dedicationText" class="letter-text"></blockquote>
       <p class="letter-sign">— <span id="dedicationSign"></span> ♥</p>

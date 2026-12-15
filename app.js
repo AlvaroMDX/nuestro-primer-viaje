@@ -451,7 +451,8 @@
       <span class="t">${it.time}</span>
       <span class="what"><b>${it.name}</b>${it.sub ? `<small>${it.sub}</small>` : ''}</span>
     </li>`).join('');
-    card.innerHTML = `<p class="card-num">Madrid · sábado 26 de diciembre</p>
+    card.innerHTML = `<figure class="polaroid" style="width:150px;float:right;transform:rotate(4deg);margin:0 0 10px 10px"><img src="foto.jpg" alt="Ainhoa y Álvaro"></figure>
+      <p class="card-num">Madrid · sábado 26 de diciembre</p>
       <h2>Nuestro primer viaje</h2>
       <p class="place">Ainhoa &amp; Álvaro</p>
       <p class="dedication-quote">«${TRIP.dedication}»<br><span style="color:#c8102e">${TRIP.signature} ♥</span></p>
@@ -550,6 +551,54 @@
     };
     tick();
     setInterval(tick, 1000);
+    $('#peekBtn').addEventListener('click', peek);
+  }
+
+  // Cada pista abre una ventana nítida al mapa sobre una zona que no destripa
+  // las sorpresas (nada del teatro ni de la cena).
+  const PEEK_SPOTS = [{ x: 690, y: 540 }, { x: 790, y: 100 }, { x: 850, y: 640 }];
+  let peeksUsed = 0;
+  let peeking = false;
+
+  function peek() {
+    if (peeking || peeksUsed >= PEEK_SPOTS.length) return;
+    peeking = true;
+    const spot = PEEK_SPOTS[peeksUsed++];
+    const lock = $('#lock');
+    const paper = $('.paper').getBoundingClientRect();
+    const maxR = Math.min(paper.width, paper.height) * 0.38;
+    moveCam(fitBox([spot], 240), 0);
+    lock.style.setProperty('--px', `${paper.left + paper.width / 2}px`);
+    lock.style.setProperty('--py', `${paper.top + paper.height / 2}px`);
+    lock.style.setProperty('--pr', reduceMotion ? `${maxR}px` : '0px');
+    lock.classList.add('peeking');
+
+    const animateR = (from, to, dur) => new Promise((done) => {
+      if (reduceMotion) { lock.style.setProperty('--pr', `${to}px`); done(); return; }
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        lock.style.setProperty('--pr', `${from + (to - from) * e}px`);
+        if (p < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+
+    animateR(0, maxR, 650)
+      .then(() => new Promise((r) => setTimeout(r, 2600)))
+      .then(() => animateR(maxR, 0, 450))
+      .then(() => {
+        lock.classList.remove('peeking');
+        moveCam(overviewBox(), 0);
+        const left = PEEK_SPOTS.length - peeksUsed;
+        $('#peekLeft').textContent = left > 0
+          ? `Te ${left === 1 ? 'queda 1 pista' : `quedan ${left} pistas`}.`
+          : 'No quedan más pistas. Toca esperar ♥';
+        $('#peekBtn').disabled = left === 0;
+        peeking = false;
+        $('#peekBtn').focus();
+      });
   }
 
   // ---------- Arranque ----------
