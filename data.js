@@ -6,7 +6,7 @@ const TRIP = {
   dateLabel: 'Madrid · sábado 26 de diciembre de 2026',
   date: '2026-12-26T08:15:00',
   // Hasta esta fecha la web enseña solo el candado con la cuenta atrás.
-  unlockAt: '2026-12-25T00:00:00',
+  unlockAt: '2026-12-25T17:00:00+01:00',
   dedication: 'Si pudiera darte una sola cosa en la vida, te daría la capacidad de verte a través de mis ojos, para que te des cuenta de lo especial que eres.',
   signature: 'Álvaro',
 };
