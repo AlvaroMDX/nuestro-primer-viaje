@@ -25,6 +25,7 @@ const STEPS = [
   },
   {
     id: 'eci', time: '10:00', emoji: '🛍️', x: 690, y: 118,
+    photo: 'eci',
     title: 'El Corte Inglés de Castellana',
     place: 'Nuevos Ministerios · Raimundo Fernández Villaverde, 79',
     desc: 'Abre a las 10:00. Desayuno tranquilo y vuelta por la planta de Navidad y la decoración antes de que se llene.',
@@ -32,6 +33,7 @@ const STEPS = [
   },
   {
     id: 'mercadillo', time: '12:00', emoji: '🎪', x: 728, y: 142,
+    photo: 'mercadillo',
     title: 'Mercadillo navideño de Nuevos Ministerios',
     place: 'Explanada de El Corte Inglés de Castellana',
     desc: 'Abre justo a las 12:00 y es el mercadillo más gastronómico de Madrid: food trucks, casetas de regalos y espectáculo de luces. Buen sitio para un aperitivo antes de bajar al centro.',
@@ -44,12 +46,14 @@ const STEPS = [
     options: [
       {
         id: 'pmayor', emoji: '🎄', x: 402, y: 615, tag: 'El clásico', place: 'Plaza Mayor',
+        photo: 'pmayor',
         name: 'Mercado de Navidad de la Plaza Mayor',
         blurb: 'Más de cien casetas con figuritas de belén, adornos y artículos de broma, rodeadas por los soportales.',
         how: 'Cercanías C3/C4 de Nuevos Ministerios a Sol (8 min) y 3 min andando.',
       },
       {
         id: 'pespana', emoji: '✨', x: 300, y: 428, tag: 'El nuevo', place: 'Plaza de España',
+        photo: 'pespana',
         name: 'La Navideña, Plaza de España',
         blurb: 'Más amplio y moderno, junto a los Jardines de Sabatini. Sábados de 10:00 a 22:00.',
         how: 'Metro L10 directo de Nuevos Ministerios a Plaza de España (10 min).',
@@ -64,26 +68,31 @@ const STEPS = [
     options: [
       {
         id: 'fiveguys', emoji: '🍔', x: 444, y: 484, price: '$$', type: 'Hamburguesa',
+        logo: 'img/logos/fiveguys.svg',
         name: 'Five Guys Gran Vía', place: 'Gran Vía, 44',
         blurb: 'Hamburguesas y patatas a lo grande, en plena Gran Vía. Sin reserva y rápido.',
       },
       {
         id: 'casarua', emoji: '🥖', x: 398, y: 634, price: '$', type: 'Castiza',
+        badge: { text: 'Casa<br>Rúa', bg: '#f4d35e', fg: '#7a1f12' },
         name: 'Casa Rúa', place: 'C/ Ciudad Rodrigo, 3',
         blurb: 'El bocadillo de calamares de toda la vida, pegado a la Plaza Mayor. Barato y rápido, en barra.',
       },
       {
         id: 'sanmiguel', emoji: '🫒', x: 374, y: 618, price: '$$', type: 'Mediterránea',
+        logo: 'img/logos/sanmiguel.png',
         name: 'Mercado de San Miguel', place: 'Plaza de San Miguel',
         blurb: 'Mercado de hierro y cristal lleno de puestos: croquetas, jamón, ostras, pinchos. Se pica de varios sitios.',
       },
       {
         id: 'kagura', emoji: '🍜', x: 370, y: 590, price: '$$', type: 'Asiática',
+        logo: 'img/logos/kagura.png',
         name: 'Ramen Kagura', place: 'C/ de las Fuentes, 1 (Ópera)',
         blurb: 'Ramen japonés con muy buenas reseñas. Suele haber cola: apuntaos nada más llegar.',
       },
       {
         id: 'botin', emoji: '🍖', x: 396, y: 662, price: '$$$', type: 'Castiza',
+        badge: { text: 'Botín<br><small>1725</small>', bg: '#5b1a14', fg: '#f3d9a4' },
         name: 'Restaurante Botín', place: 'C/ de Cuchilleros, 17',
         blurb: 'El restaurante más antiguo del mundo según el Guinness (1725). Cochinillo y cordero asado. Hay que reservar.',
       },
@@ -91,6 +100,7 @@ const STEPS = [
   },
   {
     id: 'palacio', time: '16:00', emoji: '👑', x: 268, y: 552,
+    photo: 'palacio',
     title: 'Palacio Real y la Almudena',
     place: 'Plaza de Oriente · Calle Bailén',
     desc: 'Paseo por la Plaza de Oriente, la fachada del Palacio Real y la catedral de la Almudena, que están una frente a otra. Por fuera es suficiente: entrar lleva hora y media larga.',
@@ -103,12 +113,14 @@ const STEPS = [
     options: [
       {
         id: 'debod', emoji: '🌅', x: 200, y: 398, tag: 'Gratis', place: 'Parque del Oeste, C/ Ferraz, 1',
+        photo: 'debod',
         name: 'Templo de Debod',
         blurb: 'Un templo egipcio de verdad, con el sol cayendo detrás de la Casa de Campo. El atardecer más famoso de Madrid.',
         how: '15 min andando desde el Palacio.',
       },
       {
         id: 'circulo', emoji: '🏙️', x: 598, y: 542, tag: 'Con entrada', place: 'C/ de Alcalá, 42',
+        photo: 'circulo',
         name: 'Azotea del Círculo de Bellas Artes',
         blurb: 'Vistas de 360° sobre Gran Vía y el edificio Metrópolis, con algo de beber. Se paga entrada: mirad horario y precio antes.',
         how: '25 min andando o metro de Ópera a Sevilla.',
@@ -117,6 +129,7 @@ const STEPS = [
   },
   {
     id: 'granvia', time: '18:20', emoji: '💡', x: 430, y: 493,
+    photo: 'granvia',
     title: 'Gran Vía y el letrero de Schweppes',
     place: 'Plaza de Callao',
     desc: 'Ya de noche, Gran Vía con las luces de Navidad encendidas. En Callao está el edificio Carrión con su letrero luminoso de Schweppes: foto obligada desde la esquina de la plaza.',
@@ -124,6 +137,7 @@ const STEPS = [
   },
   {
     id: 'sol', time: '18:45', emoji: '🐻', x: 478, y: 579,
+    photo: 'sol',
     title: 'Puerta del Sol',
     place: 'Puerta del Sol',
     desc: 'El reloj de las campanadas, el kilómetro cero, el Oso y el Madroño y el gran árbol de Navidad iluminado.',
@@ -131,6 +145,7 @@ const STEPS = [
   },
   {
     id: 'cibeles', time: '19:05', emoji: '⛲', x: 681, y: 518,
+    photo: 'cibeles',
     title: 'Cibeles',
     place: 'Plaza de Cibeles',
     desc: 'Calle de Alcalá abajo, con sus luces, hasta la fuente de Cibeles con el palacio iluminado detrás.',
@@ -138,6 +153,7 @@ const STEPS = [
   },
   {
     id: 'puerta', time: '19:15', emoji: '🏛️', x: 766, y: 501,
+    photo: 'puerta',
     title: 'Puerta de Alcalá',
     place: 'Plaza de la Independencia',
     desc: 'Ahí está, ahí está... iluminada de noche, a dos pasos de Cibeles y de la entrada del Retiro.',
@@ -150,21 +166,25 @@ const STEPS = [
     options: [
       {
         id: 'starbucks', emoji: '☕', x: 500, y: 486, tag: 'Lo de siempre',
+        logo: 'img/logos/starbucks.png',
         name: 'Starbucks', place: 'Hay varios por Gran Vía y Fuencarral',
         blurb: 'Un café de Navidad para entrar en calor antes de las tiendas.',
       },
       {
         id: 'manolo', emoji: '🥐', x: 624, y: 327, tag: 'Manolitos',
+        logo: 'img/logos/manolo.png',
         name: 'Manolo Bakes', place: 'Plaza de Santa Bárbara, 4',
         blurb: 'Los manolitos, mini cruasanes que se venden al peso. Este local tiene un 8,7 con más de 5.000 reseñas.',
       },
       {
         id: 'sangines', emoji: '🍫', x: 414, y: 576, tag: 'Churros',
+        logo: 'img/logos/sangines.png',
         name: 'Chocolatería San Ginés', place: 'Pasadizo de San Ginés, 5',
         blurb: 'Chocolate con churros desde 1894, en un pasadizo junto a Sol. Hay cola, pero va rápida.',
       },
       {
         id: 'framboise', emoji: '🍰', x: 634, y: 392, tag: 'Pastelería',
+        badge: { text: 'Mamá<br>Fram&shy;boise', bg: '#f7c6d0', fg: '#8a1538' },
         name: 'Mamá Framboise', place: 'C/ Fernando VI, 23 (Chueca)',
         blurb: 'Pastelería francesa con tartas y macarons, buena para sentarse un rato.',
       },
@@ -172,6 +192,7 @@ const STEPS = [
   },
   {
     id: 'fuencarral', time: '19:55', emoji: '🛍️', x: 526, y: 420,
+    photo: 'fuencarral',
     title: 'Calle Fuencarral',
     place: 'De Gran Vía hacia Tribunal',
     desc: 'Tiendas de ropa y zapatillas, con Malasaña a un lado y Chueca al otro. Las tiendas suelen cerrar sobre las 21:00, así que es buen momento.',
@@ -179,6 +200,7 @@ const STEPS = [
   },
   {
     id: 'reyleon', time: '21:00', emoji: '🦁', x: 362, y: 444,
+    photo: 'reyleon',
     title: 'El Rey León',
     place: 'Teatro Lope de Vega · Gran Vía, 55',
     desc: 'Las entradas ya están compradas. Llegad sobre las 20:30 para entrar sin prisas. Dura unas dos horas y media con el descanso.',
@@ -186,6 +208,7 @@ const STEPS = [
   },
   {
     id: 'hipnotico', time: '23:45', emoji: '🌀', x: 751, y: 233,
+    photo: 'hipnotico',
     title: 'Cena en Hipnótico',
     place: 'Paseo de la Castellana, 43',
     desc: 'Cena con espectáculo y cocina mediterránea. Al salir del teatro, Uber hasta la Castellana (10-15 min): pedidlo nada más acabar la función, porque a esa hora sale toda Gran Vía a la vez.',
@@ -202,3 +225,77 @@ const STEPS = [
     tips: ['Plan B: búho N301 desde Atocha (1:40 y 3:20, todos los días) hasta la parada Rivas Futura.'],
   },
 ];
+
+// Fotos reales de Wikimedia Commons, con su autor y licencia.
+const PHOTO_CREDITS = {
+  "eci": {
+    "author": "Zarateman",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Madrid_-_El_Corte_Ingl%C3%A9s_Castellana_1.jpg"
+  },
+  "mercadillo": {
+    "author": "Enrique Dans",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nuevos_Ministerios_(Madrid)_01.jpg"
+  },
+  "pmayor": {
+    "author": "Ludovic Delot",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_(Madrid)_-_Night_view_during_the_Christmas_market,_November_2026.jpg"
+  },
+  "pespana": {
+    "author": "Carlos Delgado",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_de_Madrid_-_02.jpg"
+  },
+  "palacio": {
+    "author": "Tim Adams",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_Julio_2016_(cropped).jpg"
+  },
+  "debod": {
+    "author": "Jiuguang Wang",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Templo_de_Debod_in_Madrid.jpg"
+  },
+  "circulo": {
+    "author": "Luis García (Zaqarbal)",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:C%C3%ADrculo_de_Bellas_Artes_(Madrid)_06.jpg"
+  },
+  "granvia": {
+    "author": "Alfredo Urdaci / PromoMadrid",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:MADRID_100206_UDCI_019.jpg"
+  },
+  "sol": {
+    "author": "Alfredo Urdaci / PromoMadrid",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:MADRID_100206_UDCI_023.jpg"
+  },
+  "cibeles": {
+    "author": "Fernando",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fuente_de_Cibeles_-_Dec_2024.jpg"
+  },
+  "puerta": {
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Puerta_de_Alcal%C3%A1,_Madrid,_Espa%C3%B1a,_2017-05-18,_DD_14.jpg"
+  },
+  "fuencarral": {
+    "author": "Luis García (Zaqarbal)",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Calle_de_Fuencarral_(Madrid)_01.jpg"
+  },
+  "reyleon": {
+    "author": "Webstage",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Patio_de_butacas..jpg"
+  },
+  "hipnotico": {
+    "author": "Enrique Dans",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Paseo_de_la_Castellana_(Madrid)_04.jpg"
+  }
+};

@@ -165,6 +165,14 @@
     stringKeys.forEach((k) => shownStrings.add(k));
   }
 
+  function ghostMark(o) {
+    const src = o.logo || (o.photo && `img/fotos/${o.photo}.jpg`);
+    if (src) return `<clipPath id="gc-${o.id}"><circle r="14.5"/></clipPath>
+      <image href="${src}" x="-14.5" y="-14.5" width="29" height="29" preserveAspectRatio="xMidYMid slice" clip-path="url(#gc-${o.id})"/>`;
+    if (o.badge) return `<circle r="14.5" fill="${o.badge.bg}"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="${o.badge.fg}" font-family="Figtree, sans-serif">${o.badge.text.replace(/<br>.*$/, '').replace(/&shy;/g, '')}</text>`;
+    return `<text y="6.5" text-anchor="middle" font-size="18">${o.emoji}</text>`;
+  }
+
   function renderGhosts(i) {
     gGhosts.innerHTML = '';
     const s = STEPS[i];
@@ -177,7 +185,7 @@
       });
       g.innerHTML = `<title>${o.name}</title>
         <circle class="ring" r="18" fill="#fffaf0" stroke="#3b2a1a" stroke-width="2" stroke-dasharray="4 3"/>
-        <text y="6.5" text-anchor="middle" font-size="18">${o.emoji}</text>`;
+        ${ghostMark(o)}`;
       g.addEventListener('click', () => choose(s, o.id));
       g.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(s, o.id); }
@@ -187,6 +195,21 @@
   }
 
   // ---------- Tarjeta ----------
+  function photoHtml(key) {
+    if (!key) return '';
+    const c = PHOTO_CREDITS[key] || {};
+    return `<figure class="snap"><img src="img/fotos/${key}.jpg" alt="" loading="lazy">
+      <figcaption><a href="${c.url}" target="_blank" rel="noopener">Foto: ${c.author} · ${c.license}</a></figcaption></figure>`;
+  }
+
+  // Logo, insignia o foto de cada opción; si no hay, el emoji de siempre.
+  function optionMark(o) {
+    if (o.logo) return `<span class="emoji mark"><img src="${o.logo}" alt=""></span>`;
+    if (o.badge) return `<span class="emoji mark badge" style="background:${o.badge.bg};color:${o.badge.fg}">${o.badge.text}</span>`;
+    if (o.photo) return `<span class="emoji mark"><img src="img/fotos/${o.photo}.jpg" alt=""></span>`;
+    return `<span class="emoji" aria-hidden="true">${o.emoji}</span>`;
+  }
+
   function stampHtml(s) {
     return `<div class="stamp" aria-hidden="true"><b>${s.time}</b><small>26 dic</small></div>`;
   }
@@ -195,7 +218,7 @@
     const chosen = state.choices[s.id] === o.id;
     const meta = [o.price && `<span class="price">${o.price}</span>`, o.type, o.tag].filter(Boolean).join(' · ');
     return `<button type="button" class="option" data-opt="${o.id}" aria-pressed="${chosen}">
-      <span class="emoji" aria-hidden="true">${o.emoji}</span>
+      ${optionMark(o)}
       <span class="name">${o.name}${chosen ? ' <span aria-hidden="true">📍</span>' : ''}</span>
       <span class="meta">${meta}${o.place ? ` · ${o.place}` : ''}</span>
       <span class="blurb">${o.blurb}</span>
@@ -217,6 +240,7 @@
     if (s.choice) {
       const chosen = resolve(i);
       html += `<h2>${s.emoji} ${chosen ? chosen.name : s.title}</h2>
+        ${chosen && chosen.photo ? photoHtml(chosen.photo) : ''}
         <p class="question">${s.question}</p>
         ${s.filters ? filtersHtml(s) : ''}
         <div class="options">${visibleOptions(s).map((o) => optionHtml(s, o)).join('')}</div>
@@ -225,6 +249,7 @@
         ${chosen ? '' : '<p class="pick-hint">Elegid una opción aquí o tocando su marca en el mapa.</p>'}`;
     } else {
       html += `<h2>${s.emoji} ${s.title}</h2>
+        ${photoHtml(s.photo)}
         <p class="place">📍 ${s.place}</p>
         <p class="desc">${s.desc}</p>
         ${s.tips.length ? `<ul class="tips">${s.tips.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}`;

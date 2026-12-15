@@ -57,26 +57,46 @@ function label(x, y, text, size = 15, opts = {}) {
     + ` stroke="#f7ecd0" stroke-width="4" paint-order="stroke">${text}</text>`;
 }
 
-// León de la Cibeles, mirando a la izquierda.
+const range = (a, b, step) => { const r = []; for (let v = a; v <= b + 1e-9; v += step) r.push(+v.toFixed(2)); return r; };
+// Sombra suave en el suelo bajo cada monumento.
+const ground = (rx, cy = 2) => `<ellipse cx="0" cy="${cy}" rx="${rx}" ry="${Math.max(3, rx * 0.09).toFixed(1)}" fill="${M.line}" opacity=".13"/>`;
+// Hueco con arco de medio punto, apoyado en y.
+const archWin = (x, y, w, h, fill = M.dark) => `<path d="M ${x} ${y} L ${x} ${y - h + w / 2} a ${w / 2} ${w / 2} 0 0 1 ${w} 0 L ${x + w} ${y} Z" fill="${fill}" ${st(0.9)}/>`;
+const winRow = (xs, y, w, h, fill = M.mid) => xs.map((x) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${st(0.7)}/>`).join('');
+// Figurita de remate para balaustradas.
+const statue = (x, y, s = 1) => `<path d="M ${x - 1.4 * s} ${y} L ${x - 1.1 * s} ${y - 4 * s} Q ${x} ${y - 5 * s} ${x + 1.1 * s} ${y - 4 * s} L ${x + 1.4 * s} ${y} Z" fill="${M.mid}" ${st(0.6)}/><circle cx="${x}" cy="${y - 5.3 * s}" r="${1.1 * s}" fill="${M.mid}" ${st(0.6)}/>`;
+
+// León de la Cibeles, mirando a la izquierda, con melena rizada.
 function lion(dx, dy, body) {
+  const mane = range(0, 330, 30).map((a) => {
+    const r = a * Math.PI / 180;
+    return `<circle cx="${(-6 + Math.cos(r) * 5.6).toFixed(1)}" cy="${(-12 + Math.sin(r) * 5.6).toFixed(1)}" r="2.5"/>`;
+  }).join('');
   return `<g transform="translate(${dx} ${dy})">
-    <path d="M -6 -2 Q -7 -9 0 -10 L 9 -10 Q 13 -9 13 -4 L 13 2 L 10 2 L 10 -3 L -1 -3 L -1 2 L -4 2 Z" fill="${body}" ${st(1.6)}/>
-    <path d="M 13 -7 q 6 -1 5 -7" fill="none" ${st(1.4)}/>
-    <circle cx="-6" cy="-11" r="6.5" fill="${M.mid}" ${st(1.6)}/>
-    <path d="M -12 -14 l -2 -1 M -12 -9 l -2 1 M -6 -18 l 0 -2 M -1 -16 l 1 -2" ${st(1)}/>
-    <circle cx="-7" cy="-11" r="3.4" fill="${M.light}" ${st(1.2)}/>
-    <circle cx="-8.2" cy="-12" r="0.7" fill="${M.line}"/>
+    <path d="M 14 -8 q 7 -1 6 -8 q 0 -3 3 -2" fill="none" ${st(1.3)}/>
+    <path d="M -4 0 L -4 -6 Q -4 -11 2 -11 L 11 -11 Q 15 -10 15 -5 L 15 0 L 12 0 L 12 -5 L 1 -5 L 1 0 Z" fill="${body}" ${st(1.5)}/>
+    <path d="M -1.5 0 L -1.5 -4 M 13.5 0 L 13.5 -4 M 4 -8.5 q 4 2 8 0" fill="none" ${st(0.8)}/>
+    <g fill="${M.deep}" ${st(0.9)}>${mane}</g>
+    <circle cx="-6" cy="-12" r="5" fill="${M.mid}" ${st(1.3)}/>
+    <circle cx="-7" cy="-11.6" r="3.2" fill="${M.light}" ${st(1)}/>
+    <circle cx="-8.1" cy="-12.6" r="0.75" fill="${M.line}"/>
+    <path d="M -10.2 -10.6 l 1.2 0.5 M -9.4 -9.6 q 1.5 1 3 0" fill="none" ${st(0.8)}/>
   </g>`;
 }
 
 // Monumentos dibujados. Cada uno se centra en su punto real del mapa.
 const LANDMARKS = {
   bernabeu: (x, y) => `<g transform="translate(${x} ${y})">
+    ${ground(50, 22)}
     <ellipse cx="0" cy="0" rx="47" ry="27" fill="#e3e9ef" ${st(2.4)}/>
-    <path d="M -45 -7 Q 0 -24 45 -7 M -46 1 Q 0 -14 46 1 M -44 9 Q 0 -4 44 9 M -38 17 Q 0 6 38 17" fill="none" stroke="#9fb1c2" stroke-width="1.8"/>
-    <ellipse cx="0" cy="-6" rx="25" ry="10" fill="${M.mid}" ${st(1.6)}/>
+    <ellipse cx="0" cy="1" rx="44" ry="24" fill="none" stroke="#9fb1c2" stroke-width="5" stroke-dasharray="1.2 2.6"/>
+    <path d="M -45 -7 Q 0 -24 45 -7 M -44 9 Q 0 -4 44 9" fill="none" stroke="#9fb1c2" stroke-width="1.4"/>
+    <ellipse cx="0" cy="-5" rx="28" ry="12" fill="#c6d3e0" ${st(1.4)}/>
+    <ellipse cx="0" cy="-6" rx="24" ry="9.5" fill="${M.mid}" ${st(1.4)}/>
     <ellipse cx="0" cy="-6" rx="16" ry="5.5" fill="#7fbf63" ${st(1.2)}/>
-    <line x1="0" y1="-11" x2="0" y2="-0.5" stroke="#fff" stroke-width="1.2"/>
+    <path d="M -16 -6 L 16 -6 M 0 -11.5 L 0 -0.5" stroke="#fff" stroke-width="1"/>
+    <ellipse cx="0" cy="-6" rx="3" ry="1.4" fill="none" stroke="#fff" stroke-width="0.9"/>
+    <path d="M 30 18 L 30 26 M 34 17 L 34 25" ${st(1)}/>
   </g>${label(x, y + 44, 'Bernabéu', 17)}`,
 
   eci: (x, y) => `<g transform="translate(${x} ${y})">
@@ -105,67 +125,112 @@ const LANDMARKS = {
   </g>${label(x + 32, y + 24, 'Hipnótico', 15)}`,
 
   colon: (x, y) => `<g transform="translate(${x + 16} ${y})">
-    <rect x="-8" y="-6" width="16" height="6" fill="${M.light}" ${st(1.6)}/>
-    <path d="M -3 -6 L -3 -36 L 3 -36 L 3 -6 Z" fill="${M.light}" ${st(1.6)}/>
-    <path d="M -3 -14 L 3 -14 M -3 -22 L 3 -22 M -3 -30 L 3 -30" ${st(0.8)}/>
-    <rect x="-5" y="-40" width="10" height="4" fill="${M.mid}" ${st(1.2)}/>
-    <path d="M -2 -40 L -2 -46 Q 0 -49 2 -46 L 2 -40 Z M 2 -45 L 5 -48" fill="${M.mid}" ${st(1.2)}/>
+    ${ground(13, 1)}
+    <rect x="-10" y="-4" width="20" height="5" fill="${M.mid}" ${st(1.5)}/>
+    <rect x="-7" y="-15" width="14" height="11" fill="${M.light}" ${st(1.6)}/>
+    ${archWin(-2.5, -5, 5, 8)}
+    <path d="M -3 -15 L -3 -40 L 3 -40 L 3 -15 Z" fill="${M.light}" ${st(1.6)}/>
+    <path d="M 1 -15 L 1 -40 L 3 -40 L 3 -15 Z" fill="${M.mid}" opacity=".6"/>
+    <path d="${range(-36, -18, 4.5).map((v) => `M -3 ${v} L 0 ${v - 2.2} L 3 ${v}`).join(' ')}" fill="none" ${st(0.7)}/>
+    <rect x="-6" y="-44" width="12" height="4" fill="${M.mid}" ${st(1.2)}/>
+    <path d="M -6 -44 L -5 -48 L -4 -44 Z M 4 -44 L 5 -48 L 6 -44 Z" fill="${M.deep}" ${st(0.8)}/>
+    <path d="M -2.2 -44 L -2 -51 Q 0 -53 2 -51 L 2.2 -44 Z" fill="${M.mid}" ${st(1)}/>
+    <circle cx="0" cy="-54.5" r="1.8" fill="${M.mid}" ${st(0.9)}/>
+    <path d="M 1.6 -50 L 6.5 -54" ${st(1.1)}/>
   </g>${label(x + 42, y - 8, 'Colón', 13)}`,
 
-  cibeles: (x, y) => `<g transform="translate(${x - 2} ${y + 16})">
-    <path d="M -44 8 q 6 -4 12 0 q 6 4 12 0 q 6 -4 12 0 q 6 4 12 0 q 6 -4 12 0 q 6 4 12 0 q 6 -4 12 0" fill="none" stroke="${M.deep}" stroke-width="1.6"/>
-    <path d="M -42 4 Q -46 -3 -36 -5 L 36 -5 Q 46 -3 42 4 Q 0 12 -42 4 Z" fill="${M.mid}" ${st(2.2)}/>
-    <path d="M -36 -5 Q 0 -1 36 -5" fill="none" stroke="${M.light}" stroke-width="2"/>
-    ${lion(-14, -6, M.mid)}
-    ${lion(-27, -4, M.light)}
-    <path d="M -14 -12 L 4 -15" fill="none" ${st(1.6)}/>
-    <path d="M 2 -8 L 28 -8 Q 34 -16 28 -25 L 9 -23 Q 2 -17 2 -8 Z" fill="${M.light}" ${st(2)}/>
-    <path d="M 8 -13 q 8 -6 16 -2 M 12 -19 q 5 -3 10 0" fill="none" ${st(1.1)}/>
-    <circle cx="17" cy="-5" r="9.5" fill="${M.light}" ${st(2)}/>
-    <path d="M 17 -14.5 L 17 4.5 M 7.5 -5 L 26.5 -5 M 10.3 -11.7 L 23.7 1.7 M 23.7 -11.7 L 10.3 1.7" ${st(1)}/>
-    <circle cx="17" cy="-5" r="2.6" fill="${M.deep}" ${st(1.2)}/>
-    <path d="M 13 -23 Q 10 -35 15 -41 L 21 -41 Q 26 -33 26 -23 Z" fill="${M.light}" ${st(2)}/>
-    <path d="M 9 -23 Q 16 -18 27 -23 M 15 -33 Q 19 -30 23 -33" fill="none" ${st(1.2)}/>
-    <circle cx="18" cy="-45" r="4.4" fill="${M.light}" ${st(1.8)}/>
-    <path d="M 14 -48 L 14 -54 L 15.6 -54 L 15.6 -52 L 17.2 -52 L 17.2 -54 L 18.8 -54 L 18.8 -52 L 20.4 -52 L 20.4 -54 L 22 -54 L 22 -48 Z" fill="${M.mid}" ${st(1.1)}/>
-    <path d="M 13 -33 L 8 -57" fill="none" ${st(1.8)}/>
-    <circle cx="8" cy="-58" r="1.9" fill="${M.mid}" ${st(1)}/>
+  cibeles: (x, y) => `<g transform="translate(${x - 2} ${y + 14})">
+    ${ground(52, 10)}
+    <ellipse cx="0" cy="4" rx="48" ry="9" fill="${M.mid}" ${st(2.2)}/>
+    <ellipse cx="0" cy="2.6" rx="42" ry="5.4" fill="#bcd8f4" ${st(1.1)}/>
+    <path d="M -36 3.5 q 5 -2 10 0 M -10 5.5 q 5 -2 10 0 M 16 4.5 q 5 -2 10 0" fill="none" stroke="${M.deep}" stroke-width="1"/>
+    <path d="M -38 1 q -6 -12 -12 -3 M 38 1 q 6 -12 12 -3 M -20 2 q -3 -9 -8 -4 M 34 2 q 2 -8 7 -5" fill="none" stroke="${M.deep}" stroke-width="1.2" stroke-dasharray="2 2"/>
+    <path d="M -34 1.5 Q -36 -5 -28 -7 L 32 -8 Q 40 -5 36 1.5 Q 0 5.5 -34 1.5 Z" fill="${M.light}" ${st(1.8)}/>
+    <path d="M -24 -2 l 6 -2 M -4 -1 l 7 -2 M 14 -3 l 8 1 M 27 0 l 4 -3" stroke="${M.deep}" stroke-width="1"/>
+    <g transform="translate(0 -3)">
+      ${lion(-14, -6, M.mid)}
+      ${lion(-27, -4, M.light)}
+      <path d="M -13 -13 L 4 -15 M -13 -11 L 4 -13" fill="none" ${st(1.2)}/>
+      <path d="M 2 -8 L 28 -8 Q 34 -16 28 -25 L 9 -23 Q 2 -17 2 -8 Z" fill="${M.light}" ${st(2)}/>
+      <path d="M 24 -8 L 28 -8 Q 34 -16 28 -25 L 25 -24.6 Q 29 -16 24 -8 Z" fill="${M.mid}" opacity=".7"/>
+      <path d="M 7 -13 q 4 -6 9 -3 q 3 2 0 4 M 13 -19 q 5 -3 10 0 q 2 2 -1 3" fill="none" ${st(1)}/>
+      <circle cx="17" cy="-5" r="10" fill="${M.light}" ${st(2)}/>
+      <circle cx="17" cy="-5" r="7.6" fill="none" ${st(0.9)}/>
+      <path d="M 17 -12.6 L 17 2.6 M 9.4 -5 L 24.6 -5 M 11.6 -10.4 L 22.4 0.4 M 22.4 -10.4 L 11.6 0.4" ${st(0.9)}/>
+      <circle cx="17" cy="-5" r="2.6" fill="${M.deep}" ${st(1.1)}/>
+      <path d="M 12 -23 Q 9 -36 14.5 -42 L 21.5 -42 Q 27 -34 27 -23 Z" fill="${M.light}" ${st(2)}/>
+      <path d="M 22 -41 Q 27 -33 27 -23 L 23 -23 Q 24 -33 21 -40 Z" fill="${M.mid}" opacity=".6"/>
+      <path d="M 9 -23 Q 17 -18 28 -23 M 14 -34 Q 18 -31 23 -34 M 15 -40 Q 14 -31 16 -24 M 20 -40 Q 22 -31 21 -24" fill="none" ${st(1)}/>
+      <circle cx="18" cy="-46" r="4.4" fill="${M.light}" ${st(1.8)}/>
+      <path d="M 16.6 -46.5 l 0 0.1 M 19.4 -46.5 l 0 0.1" ${st(1.3)}/>
+      <path d="M 14 -49 L 14 -55 L 15.6 -55 L 15.6 -53 L 17.2 -53 L 17.2 -55 L 18.8 -55 L 18.8 -53 L 20.4 -53 L 20.4 -55 L 22 -55 L 22 -49 Z" fill="${M.mid}" ${st(1.1)}/>
+      <path d="M 14 -52 L 22 -52" ${st(0.7)}/>
+      <path d="M 13 -34 L 8 -59" fill="none" ${st(1.8)}/>
+      <circle cx="7.8" cy="-60" r="2" fill="${M.gold}" ${st(1)}/>
+      <path d="M 25 -33 L 32 -31" ${st(1.5)}/>
+      <circle cx="33.6" cy="-30.6" r="1.7" fill="none" ${st(1)}/>
+      <path d="M 30 -31.5 l 0 2.5 M 31.5 -31 l 0 2" ${st(0.9)}/>
+    </g>
   </g>${label(x - 2, y + 44, 'Cibeles', 16)}`,
 
   puerta: (x, y) => `<g transform="translate(${x + 4} ${y + 16})">
-    <rect x="-37" y="-24" width="74" height="24" fill="${M.light}" ${st(2.2)}/>
-    <rect x="-39" y="-28" width="78" height="4" fill="${M.mid}" ${st(1.6)}/>
-    <rect x="-15" y="-39" width="30" height="11" fill="${M.light}" ${st(1.8)}/>
-    <ellipse cx="0" cy="-33.5" rx="4.2" ry="3.6" fill="${M.mid}" ${st(1.1)}/>
-    <path d="M -22 -28 L -20 -37 L -18 -28 Z M 18 -28 L 20 -37 L 22 -28 Z" fill="${M.mid}" ${st(1.1)}/>
-    <path d="M -36 -28 L -34 -33 L -32 -28 Z M 32 -28 L 34 -33 L 36 -28 Z" fill="${M.mid}" ${st(1.1)}/>
-    <g fill="${M.dark}">
-      <rect x="-33" y="-14" width="7" height="14"/><rect x="26" y="-14" width="7" height="14"/>
-      <path d="M -21 0 L -21 -12 a 5 5 0 0 1 10 0 L -11 0 Z"/>
-      <path d="M -6 0 L -6 -14 a 6 6 0 0 1 12 0 L 6 0 Z"/>
-      <path d="M 11 0 L 11 -12 a 5 5 0 0 1 10 0 L 21 0 Z"/>
-    </g>
-    <path d="M -24 -24 L -24 0 M 24 -24 L 24 0 M -8.5 -24 L -8.5 -1 M 8.5 -24 L 8.5 -1" ${st(1)}/>
+    ${ground(50, 4)}
+    <rect x="-45" y="-2" width="90" height="5" fill="${M.mid}" ${st(1.6)}/>
+    <rect x="-42" y="-30" width="84" height="28" fill="${M.light}" ${st(2.2)}/>
+    <rect x="30" y="-30" width="12" height="28" fill="${M.mid}" opacity=".45"/>
+    <path d="${range(-25, -6, 5).map((v) => `M -42 ${v} L 42 ${v}`).join(' ')}" stroke="${M.line}" stroke-width="0.5" opacity=".3"/>
+    <g fill="${M.dark}" ${st(1)}><rect x="-38" y="-19" width="8" height="17"/><rect x="30" y="-19" width="8" height="17"/></g>
+    ${archWin(-24, -2, 11, 20)}${archWin(-6.5, -2, 13, 24)}${archWin(13, -2, 11, 20)}
+    <g fill="${M.light}" ${st(0.8)}><rect x="-20" y="-24" width="3" height="3"/><rect x="-1.5" y="-28" width="3" height="3"/><rect x="16.5" y="-24" width="3" height="3"/></g>
+    <g fill="${M.light}" ${st(1)}>${[-27.5, -10, 10, 27.5].map((cx) => `<rect x="${cx - 1.6}" y="-28" width="3.2" height="26"/><rect x="${cx - 2.6}" y="-30.5" width="5.2" height="2.5"/>`).join('')}</g>
+    <rect x="-45" y="-35" width="90" height="4.5" fill="${M.mid}" ${st(1.6)}/>
+    <path d="${range(-43, 43, 3).map((v) => `M ${v} -30.5 l 0 1.5`).join(' ')}" ${st(0.6)}/>
+    <rect x="-17" y="-48" width="34" height="13" fill="${M.light}" ${st(1.8)}/>
+    <rect x="-19" y="-50.5" width="38" height="2.5" fill="${M.mid}" ${st(1.2)}/>
+    <path d="M -4.5 -46 L 4.5 -46 L 4.5 -41 Q 0 -36.5 -4.5 -41 Z" fill="${M.mid}" ${st(1)}/>
+    <path d="M 0 -46 L 0 -38.6 M -4.5 -42.5 L 4.5 -42.5" ${st(0.6)}/>
+    <path d="M -4 -50.5 L -3.2 -54 L -1.4 -52 L 0 -55.5 L 1.4 -52 L 3.2 -54 L 4 -50.5 Z" fill="${M.gold}" ${st(0.8)}/>
+    ${statue(-12, -50.5, 1.1)}${statue(12, -50.5, 1.1)}
+    <g fill="${M.mid}" ${st(0.9)}>${[-38, -27.5, 27.5, 38].map((v) => `<path d="M ${v - 2.6} -35 L ${v - 2} -39 Q ${v} -43.5 ${v + 2} -39 L ${v + 2.6} -35 Z"/>`).join('')}</g>
   </g>${label(x + 4, y + 40, 'Puerta de Alcalá', 15)}`,
 
   metropolis: (x, y) => `<g transform="translate(${x + 8} ${y - 4})">
+    ${ground(25, 2)}
+    <path d="M -23 2 L -23 -21 L -13 -24 L -13 2 Z" fill="${M.light}" ${st(1.6)}/>
+    <path d="M 13 2 L 13 -24 L 23 -21 L 23 2 Z" fill="${M.mid}" ${st(1.6)}/>
+    ${winRow([-21, -17], -18, 2.2, 3.4)}${winRow([-21, -17], -11, 2.2, 3.4)}${winRow([-21, -17], -4, 2.2, 3.4)}
+    ${winRow([15, 19], -18, 2.2, 3.4, M.deep)}${winRow([15, 19], -11, 2.2, 3.4, M.deep)}${winRow([15, 19], -4, 2.2, 3.4, M.deep)}
     <path d="M -13 2 L -13 -30 Q 0 -35 13 -30 L 13 2 Z" fill="${M.light}" ${st(2)}/>
-    <path d="M -6.5 2 L -6.5 -32 M 0 2 L 0 -33 M 6.5 2 L 6.5 -32" ${st(1)}/>
-    <path d="M -13 -18 Q 0 -22 13 -18" fill="none" ${st(1)}/>
+    <path d="M 7 2 L 7 -33.2 Q 10.5 -32 13 -30 L 13 2 Z" fill="${M.mid}" opacity=".5"/>
+    <path d="M -13 -8 Q 0 -12 13 -8 M -13 -14 Q 0 -18 13 -14 M -13 -28 Q 0 -32 13 -28" fill="none" ${st(1)}/>
+    <path d="${[-9, -4.5, 0, 4.5, 9].map((v) => `M ${v} -15.5 L ${v} -28.5`).join(' ')}" ${st(1.1)}/>
+    <g fill="${M.dark}">${[-7, -2.5, 2, 6.5].map((v) => `<rect x="${v}" y="-25" width="1.6" height="7"/>`).join('')}</g>
+    ${archWin(-11, 2, 5, 8)}${archWin(-2.5, 2, 5, 8)}${archWin(6, 2, 5, 8)}
     <rect x="-10" y="-40" width="20" height="8" fill="${M.light}" ${st(1.6)}/>
-    <path d="M -11 -40 Q 0 -60 11 -40 Z" fill="${M.dark}" ${st(1.8)}/>
-    <path d="M -5 -43 Q 0 -54 5 -43 M 0 -40 L 0 -55" stroke="${M.gold}" stroke-width="1.2" fill="none"/>
-    <path d="M 0 -56 L 0 -64" ${st(1.6)}/>
-    <path d="M 0 -63 L -8 -70 L -2 -62 Z M 0 -63 L 8 -70 L 2 -62 Z" fill="${M.gold}" ${st(1)}/>
-    <circle cx="0" cy="-67" r="1.9" fill="${M.gold}" ${st(0.8)}/>
+    <path d="M -6 -40 L -6 -32 M -2 -40 L -2 -32 M 2 -40 L 2 -32 M 6 -40 L 6 -32" ${st(0.8)}/>
+    <path d="M -11 -40 Q 0 -62 11 -40 Z" fill="${M.dark}" ${st(1.8)}/>
+    <path d="M -5.5 -41 Q -3 -54 0 -56 M 5.5 -41 Q 3 -54 0 -56 M 0 -40 L 0 -56 M -9.5 -43 Q 0 -46 9.5 -43" stroke="${M.gold}" stroke-width="1.1" fill="none"/>
+    <rect x="-2" y="-59" width="4" height="3.5" fill="${M.gold}" ${st(0.8)}/>
+    <path d="M 0 -59 L 0 -64" ${st(1.4)}/>
+    <path d="M 0 -64 L -9 -72 L -6 -67 L -10 -66 L -2 -62.5 Z M 0 -64 L 9 -72 L 6 -67 L 10 -66 L 2 -62.5 Z" fill="${M.gold}" ${st(0.8)}/>
+    <path d="M -1.6 -60 L 0 -66 L 1.6 -60 Z" fill="${M.gold}" ${st(0.7)}/>
+    <circle cx="0" cy="-67.8" r="1.8" fill="${M.gold}" ${st(0.8)}/>
   </g>${label(x + 8, y - 84, 'Metrópolis', 12)}`,
 
   schweppes: (x, y) => `<g transform="translate(${x + 4} ${y - 14})">
+    ${ground(27, 13)}
+    <path d="M -27 12 L -27 -19 L -18 -23 L -18 12 Z" fill="${M.light}" ${st(1.6)}/>
+    <path d="M 18 12 L 18 -23 L 27 -19 L 27 12 Z" fill="${M.mid}" ${st(1.6)}/>
+    ${[-15, -8, -1, 6].map((v) => winRow([-25, -21.5], v, 2, 3.4)).join('')}
+    ${[-15, -8, -1, 6].map((v) => winRow([20, 23.5], v, 2, 3.4, M.deep)).join('')}
     <path d="M -18 12 L -18 -30 Q 0 -40 18 -30 L 18 12 Z" fill="${M.light}" ${st(2.2)}/>
-    <path d="M -9 12 L -9 -34 M 0 12 L 0 -35.5 M 9 12 L 9 -34" ${st(1)}/>
-    <path d="M -18 -20 Q 0 -27 18 -20 M -18 -10 Q 0 -17 18 -10 M -18 0 Q 0 -7 18 0" fill="none" ${st(0.8)}/>
+    <path d="M 9 12 L 9 -34.5 Q 14 -33 18 -30 L 18 12 Z" fill="${M.mid}" opacity=".5"/>
+    <g fill="${M.deep}">${[-27, -20, -13, -6, 1].map((v) => range(-15, 12, 5.4).map((h) => `<rect x="${h}" y="${v + (Math.abs(h + 1.5) / 18) * 3}" width="3" height="4"/>`).join('')).join('')}</g>
+    <rect x="-18" y="7" width="36" height="5" fill="${M.dark}" ${st(1)}/>
     <path d="M -8 -35 L -8 -46 L -4 -46 L -4 -52 L 4 -52 L 4 -46 L 8 -46 L 8 -35" fill="${M.mid}" ${st(1.6)}/>
-    <path d="M -22 -57 L -6 -50 M 22 -57 L 6 -50" ${st(1.2)}/>
+    <path d="M -6 -42 L 6 -42 M -2 -49 L 2 -49" ${st(0.8)}/>
+    <path d="M -22 -57 L -6 -50 M 22 -57 L 6 -50 M -14 -56 L -8 -50 M 14 -56 L 8 -50" ${st(1.1)}/>
+    <rect x="-40" y="-76" width="80" height="24" rx="8" fill="#ffd23f" opacity=".22"/>
     <rect x="-36" y="-72" width="72" height="16" rx="3" fill="#1c1b22" ${st(2)}/>
     <text x="0" y="-59.5" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-weight="700" font-size="12.5" fill="#ffd23f" stroke="#ff8a00" stroke-width="0.6">Schweppes</text>
   </g>${label(x + 4, y + 22, 'Callao', 14)}`,
@@ -182,92 +247,170 @@ const LANDMARKS = {
   </g>${label(x - 44, y + 4, 'Lope de Vega', 12)}`,
 
   pespana: (x, y) => `<g transform="translate(${x - 18} ${y - 6})">
-    <path d="M -16 0 L -16 -36 L -13 -36 L -13 -40 L -6 -40 L -6 -44 L 0 -44 L 0 -40 L 3 -40 L 3 0 Z" fill="${M.light}" ${st(2)}/>
-    <path d="M 6 0 L 6 -52 L 8 -52 L 8 -56 L 16 -56 L 16 -52 L 18 -52 L 18 0 Z" fill="${M.light}" ${st(2)}/>
-    <path d="M 12 -56 L 12 -66" ${st(1.6)}/>
-    <g fill="${M.mid}">
-      <rect x="-12" y="-32" width="4" height="4"/><rect x="-5" y="-32" width="4" height="4"/><rect x="-12" y="-22" width="4" height="4"/><rect x="-5" y="-22" width="4" height="4"/><rect x="-12" y="-12" width="4" height="4"/><rect x="-5" y="-12" width="4" height="4"/>
-      <rect x="9" y="-46" width="2.5" height="4"/><rect x="13" y="-46" width="2.5" height="4"/><rect x="9" y="-34" width="2.5" height="4"/><rect x="13" y="-34" width="2.5" height="4"/><rect x="9" y="-22" width="2.5" height="4"/><rect x="13" y="-22" width="2.5" height="4"/>
-    </g>
+    ${ground(22, 1)}
+    <path d="M -18 0 L -18 -36 L -14 -36 L -14 -40 L -7 -40 L -7 -44 L 0 -44 L 0 -40 L 4 -40 L 4 0 Z" fill="${M.light}" ${st(2)}/>
+    <path d="M -1 0 L -1 -40 L 4 -40 L 4 0 Z" fill="${M.mid}" opacity=".5"/>
+    <g fill="${M.deep}">${[-32, -26, -20, -14, -8].map((v) => [-15.5, -11.5, -7.5, -3.5].map((h) => `<rect x="${h}" y="${v}" width="2.4" height="3.4"/>`).join('')).join('')}</g>
+    ${archWin(-9.5, 0, 5, 6)}
+    <path d="M 6 0 L 6 -54 L 8 -54 L 8 -58 L 16 -58 L 16 -54 L 18 -54 L 18 0 Z" fill="${M.light}" ${st(2)}/>
+    <path d="M 14 0 L 14 -54 L 16 -54 L 16 -58 L 18 -54 L 18 0 Z" fill="${M.mid}" opacity=".5"/>
+    <path d="M 12 -58 L 12 -68" ${st(1.5)}/>
+    <g fill="${M.deep}">${range(-50, -4, 5).map((v) => `<rect x="8.5" y="${v}" width="2" height="3"/><rect x="12" y="${v}" width="2" height="3"/>`).join('')}</g>
   </g>${label(x - 12, y - 92, 'Plaza de', 12)}${label(x - 12, y - 78, 'España', 12)}`,
 
   debod: (x, y) => `<g transform="translate(${x} ${y - 4})">
-    <circle cx="26" cy="-32" r="6" fill="#f6a04d" stroke="${INK}" stroke-width="1.4"/>
-    <rect x="-36" y="4" width="72" height="9" rx="3" fill="${M.mid}" ${st(1.6)}/>
+    <circle cx="27" cy="-33" r="6" fill="#f6a04d" stroke="${INK}" stroke-width="1.4"/>
+    <path d="M 18 -33 l -4 0 M 27 -42 l 0 -4 M 34 -39 l 3 -3" stroke="#f6a04d" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-38" y="12" width="76" height="7" rx="3.5" fill="#bcd8f4" ${st(1.3)}/>
+    <path d="M -28 15.5 l 10 0 M 6 15.5 l 14 0" stroke="#fff" stroke-width="1.1"/>
+    <rect x="-36" y="4" width="72" height="8" rx="2" fill="${M.mid}" ${st(1.6)}/>
     <path d="M -33 4 L -32 -16 L -18 -16 L -17 4 L -21 4 L -21 -11 L -29 -11 L -29 4 Z" fill="${M.light}" ${st(1.6)}/>
     <rect x="-34" y="-19" width="18" height="3" fill="${M.mid}" ${st(1.2)}/>
     <path d="M -13 4 L -12 -16 L 2 -16 L 3 4 L -1 4 L -1 -11 L -9 -11 L -9 4 Z" fill="${M.light}" ${st(1.6)}/>
     <rect x="-14" y="-19" width="18" height="3" fill="${M.mid}" ${st(1.2)}/>
     <path d="M 8 4 L 10 -14 L 32 -14 L 34 4 Z" fill="${M.light}" ${st(1.8)}/>
+    <path d="M 27 4 L 28 -14 L 32 -14 L 34 4 Z" fill="${M.mid}" opacity=".5"/>
     <path d="M 8 -14 Q 21 -22 34 -14 Z" fill="${M.mid}" ${st(1.4)}/>
+    <path d="M 11 -9 L 31 -9" ${st(0.7)}/>
+    <path d="M 12 -4 l 0 3 M 14 -4 l 2 0 M 26 -4 l 0 3 M 28 -3 l 2 0" ${st(0.6)}/>
     <rect x="18" y="-6" width="6" height="10" fill="${M.dark}"/>
-  </g>${label(x - 6, y + 30, 'Templo de Debod', 14)}`,
+  </g>${label(x - 6, y + 34, 'Templo de Debod', 14)}`,
 
   palacio: (x, y) => `<g transform="translate(${x - 30} ${y + 4})">
-    <rect x="-40" y="-18" width="80" height="22" fill="${M.light}" ${st(2.2)}/>
-    <rect x="-15" y="-27" width="30" height="9" fill="${M.light}" ${st(1.8)}/>
-    <circle cx="0" cy="-22.5" r="2.6" fill="#fff" ${st(1)}/>
-    <g fill="${M.line}">${[-36, -28, -20, -12, 12, 20, 28, 36].map((sx) => `<circle cx="${sx}" cy="-20" r="1.4"/>`).join('')}
-      ${[-12, -4, 4, 12].map((sx) => `<circle cx="${sx}" cy="-29" r="1.3"/>`).join('')}</g>
-    <path d="M -12 -18 L -12 4 M -6 -18 L -6 4 M 6 -18 L 6 4 M 12 -18 L 12 4" ${st(1)}/>
-    <g fill="${M.mid}">${[-35, -29, -23, 18, 24, 30].map((sx) => `<rect x="${sx}" y="-12" width="3.5" height="6"/>`).join('')}</g>
-    <path d="M -3 4 L -3 -5 a 3 3 0 0 1 6 0 L 3 4 Z" fill="${M.dark}"/>
+    ${ground(48, 5)}
+    <rect x="-44" y="-8" width="88" height="12" fill="${M.mid}" ${st(2)}/>
+    <path d="M -44 -4 L 44 -4 M -44 0 L 44 0" stroke="${M.line}" stroke-width="0.6" opacity=".5"/>
+    <g fill="${M.dark}">${[-40, -33, -26, -19, 16, 23, 30, 37].map((v) => `<path d="M ${v} 4 L ${v} -2 a 1.6 1.6 0 0 1 3.2 0 L ${v + 3.2} 4 Z"/>`).join('')}</g>
+    <rect x="-42" y="-29" width="84" height="21" fill="${M.light}" ${st(2)}/>
+    <rect x="32" y="-29" width="10" height="21" fill="${M.mid}" opacity=".45"/>
+    <g fill="${M.mid}" ${st(0.7)}>${[-39, -33, -27, -21, 18.5, 24.5, 30.5, 36.5].map((v) => `<rect x="${v}" y="-25" width="2.8" height="4.6"/><rect x="${v}" y="-16.5" width="2.8" height="4.6"/>`).join('')}</g>
+    <path d="${[-36, -30, -24, 22, 28, 34].map((v) => `M ${v} -28 L ${v} -9`).join(' ')}" ${st(0.6)} opacity=".6"/>
+    <rect x="-44" y="-32" width="88" height="3" fill="${M.mid}" ${st(1.4)}/>
+    <rect x="-42" y="-36" width="84" height="4" fill="${M.light}" ${st(1.1)}/>
+    <path d="${range(-40, 40, 2.5).map((v) => `M ${v} -35.4 l 0 2.8`).join(' ')}" ${st(0.5)}/>
+    ${[-38, -30, -22, 22, 30, 38].map((v) => statue(v, -36, 0.9)).join('')}
+    <rect x="-15" y="-34" width="30" height="30" fill="${M.light}" ${st(1.8)}/>
+    <path d="M -12 -34 L -12 -4 M -7 -34 L -7 -4 M 7 -34 L 7 -4 M 12 -34 L 12 -4" ${st(1)}/>
+    <g fill="${M.mid}" ${st(0.7)}><rect x="-4" y="-30" width="3" height="5"/><rect x="1" y="-30" width="3" height="5"/><rect x="-4" y="-20" width="3" height="5"/><rect x="1" y="-20" width="3" height="5"/></g>
+    <rect x="-17" y="-37" width="34" height="3" fill="${M.mid}" ${st(1.2)}/>
+    <rect x="-9" y="-44" width="18" height="7" fill="${M.light}" ${st(1.3)}/>
+    <circle cx="0" cy="-40.5" r="2.5" fill="#fff" ${st(0.9)}/>
+    <path d="M 0 -40.5 L 0 -42 M 0 -40.5 L 1.2 -40.5" ${st(0.6)}/>
+    ${statue(-13, -37, 1)}${statue(13, -37, 1)}
+    <path d="M -3 4 L -3 -6 a 3 3 0 0 1 6 0 L 3 4 Z" fill="${M.dark}"/>
   </g>${label(x - 104, y + 2, 'Palacio Real', 14)}`,
 
   almudena: (x, y) => `<g transform="translate(${x - 28} ${y + 4})">
-    <rect x="-20" y="-14" width="40" height="18" fill="${M.light}" ${st(2)}/>
-    <path d="M -11 -14 L 0 -20 L 11 -14 Z" fill="${M.mid}" ${st(1.4)}/>
-    <rect x="-20" y="-24" width="7" height="10" fill="${M.light}" ${st(1.4)}/><path d="M -20 -24 Q -16.5 -30 -13 -24 Z" fill="${M.deep}" ${st(1.2)}/>
-    <rect x="13" y="-24" width="7" height="10" fill="${M.light}" ${st(1.4)}/><path d="M 13 -24 Q 16.5 -30 20 -24 Z" fill="${M.deep}" ${st(1.2)}/>
-    <rect x="-7" y="-28" width="14" height="8" fill="${M.light}" ${st(1.4)}/>
-    <path d="M -8 -28 Q 0 -42 8 -28 Z" fill="${M.deep}" ${st(1.6)}/>
-    <path d="M 0 -38 L 0 -45 M -2.5 -42.5 L 2.5 -42.5" ${st(1.4)}/>
-    <path d="M -3 4 L -3 -4 a 3 3 0 0 1 6 0 L 3 4 Z" fill="${M.dark}"/>
+    ${ground(28, 4)}
+    <rect x="-8" y="-34" width="16" height="9" fill="${M.light}" ${st(1.4)}/>
+    <path d="M -5 -34 L -5 -26 M 0 -34 L 0 -26 M 5 -34 L 5 -26" ${st(0.7)}/>
+    <path d="M -10 -34 Q 0 -54 10 -34 Z" fill="${M.deep}" ${st(1.6)}/>
+    <path d="M -4.5 -35 Q -2 -46 0 -49 M 4.5 -35 Q 2 -46 0 -49" stroke="${M.light}" stroke-width="0.9" fill="none"/>
+    <rect x="-2" y="-53" width="4" height="5" fill="${M.light}" ${st(1)}/>
+    <path d="M 0 -53 L 0 -59 M -2.2 -56.5 L 2.2 -56.5" ${st(1.2)}/>
+    <rect x="-22" y="-18" width="44" height="22" fill="${M.light}" ${st(2)}/>
+    <rect x="-25" y="-30" width="10" height="34" fill="${M.light}" ${st(1.6)}/>
+    <rect x="15" y="-30" width="10" height="34" fill="${M.mid}" ${st(1.6)}/>
+    <path d="M -25 -30 Q -20 -40 -15 -30 Z M 15 -30 Q 20 -40 25 -30 Z" fill="${M.deep}" ${st(1.2)}/>
+    <path d="M -20 -37 L -20 -41 M 20 -37 L 20 -41" ${st(1)}/>
+    ${archWin(-21.5, -16, 3, 7)}${archWin(18.5, -16, 3, 7)}${archWin(-21.5, -4, 3, 6)}${archWin(18.5, -4, 3, 6)}
+    <path d="M -13 -16 L 0 -24 L 13 -16 Z" fill="${M.mid}" ${st(1.4)}/>
+    <circle cx="0" cy="-19" r="1.6" fill="${M.light}" ${st(0.7)}/>
+    <path d="M -10 -16 L -10 2 M -5 -16 L -5 2 M 5 -16 L 5 2 M 10 -16 L 10 2" ${st(1.1)}/>
+    <path d="M -2.5 4 L -2.5 -4 a 2.5 2.5 0 0 1 5 0 L 2.5 4 Z" fill="${M.dark}"/>
   </g>${label(x - 28, y + 26, 'Almudena', 13)}`,
 
   plazaMayor: (x, y) => `<g transform="translate(${x + 26} ${y + 2})">
-    <rect x="-24" y="-14" width="48" height="18" fill="${M.light}" ${st(2)}/>
-    <g fill="${M.dark}">${[-20, -12, -4, 4, 12].map((sx) => `<path d="M ${sx} 4 L ${sx} -1 a 2.5 2.5 0 0 1 5 0 L ${sx + 5} 4 Z"/>`).join('')}</g>
-    <g fill="${M.mid}">${[-18, -10, -2, 6, 14].map((sx) => `<rect x="${sx}" y="-11" width="3" height="5"/>`).join('')}</g>
-    <rect x="-24" y="-24" width="9" height="10" fill="${M.light}" ${st(1.6)}/>
-    <rect x="15" y="-24" width="9" height="10" fill="${M.light}" ${st(1.6)}/>
-    <path d="M -24 -24 L -19.5 -36 L -15 -24 Z M 15 -24 L 19.5 -36 L 24 -24 Z" fill="${M.dark}" ${st(1.4)}/>
+    ${ground(30, 5)}
+    <rect x="-26" y="-17" width="52" height="21" fill="${M.light}" ${st(2)}/>
+    <path d="M -15 -9 q 3 -5 6 0 M 9 -9 q 3 -5 6 0 M -4 -14 q 4 -3 8 0" fill="none" stroke="${M.deep}" stroke-width="0.8" opacity=".7"/>
+    <ellipse cx="-12" cy="-11" rx="4" ry="2.4" fill="${M.mid}" opacity=".45"/><ellipse cx="12" cy="-11" rx="4" ry="2.4" fill="${M.mid}" opacity=".45"/>
+    <g fill="${M.dark}">${range(-24, 19, 5.4).map((v) => `<path d="M ${v} 4 L ${v} 0 a 2.2 2.2 0 0 1 4.4 0 L ${v + 4.4} 4 Z"/>`).join('')}</g>
+    <path d="M -26 -2.5 L 26 -2.5" ${st(0.9)}/>
+    <g fill="${M.mid}" ${st(0.6)}>${range(-22, 20, 6).map((v) => `<rect x="${v}" y="-15" width="2.6" height="3.6"/><rect x="${v}" y="-8.5" width="2.6" height="3.6"/>`).join('')}</g>
+    <path d="${range(-22, 20, 6).map((v) => `M ${v - 0.6} -4.4 l 3.8 0`).join(' ')}" ${st(0.8)}/>
+    <rect x="-4" y="-9.5" width="8" height="1.6" fill="${M.deep}"/>
+    <rect x="-27" y="-28" width="9" height="11" fill="${M.light}" ${st(1.6)}/>
+    <rect x="18" y="-28" width="9" height="11" fill="${M.mid}" ${st(1.6)}/>
+    <path d="M -27 -28 L -22.5 -43 L -18 -28 Z M 18 -28 L 22.5 -43 L 27 -28 Z" fill="${M.dark}" ${st(1.4)}/>
+    <path d="M -22.5 -43 L -22.5 -47 M 22.5 -43 L 22.5 -47" ${st(1)}/>
+    <circle cx="-22.5" cy="-47.5" r="1.1" fill="${M.gold}"/><circle cx="22.5" cy="-47.5" r="1.1" fill="${M.gold}"/>
+    <rect x="-23.8" y="-34" width="2.6" height="3" fill="${M.light}"/><rect x="21.2" y="-34" width="2.6" height="3" fill="${M.light}"/>
+    <rect x="-24" y="-25" width="3" height="4" fill="${M.mid}" ${st(0.6)}/><rect x="21" y="-25" width="3" height="4" fill="${M.deep}" ${st(0.6)}/>
+    <path d="M -18 -17 L -18 -20 L 18 -20 L 18 -17" fill="${M.mid}" ${st(1)}/>
   </g>${label(x + 26, y + 34, 'Plaza Mayor', 14)}`,
 
   sol: (x, y) => `<g transform="translate(${x + 24} ${y - 2})">
-    <rect x="-22" y="-10" width="30" height="14" fill="${M.light}" ${st(1.8)}/>
-    <rect x="-11" y="-22" width="8" height="12" fill="${M.light}" ${st(1.6)}/>
-    <circle cx="-7" cy="-16" r="2.6" fill="#fff" ${st(1)}/>
-    <path d="M -11 -22 L -7 -27 L -3 -22 Z" fill="${M.deep}" ${st(1)}/>
-    <g fill="${M.mid}"><rect x="-19" y="-6" width="3" height="5"/><rect x="-1" y="-6" width="3" height="5"/></g>
-    <rect x="17" y="-14" width="3" height="18" fill="#8a5a36" ${st(1)}/>
-    <circle cx="18.5" cy="-18" r="8" fill="#5e9c4f" ${st(1.6)}/>
-    <g fill="#e04848"><circle cx="15" cy="-20" r="1.5"/><circle cx="21" cy="-16" r="1.5"/><circle cx="19" cy="-22" r="1.5"/></g>
-    <ellipse cx="13" cy="-4" rx="3.6" ry="6" fill="#9a6a44" ${st(1.4)}/>
-    <circle cx="12" cy="-11.5" r="3" fill="#9a6a44" ${st(1.2)}/>
-    <path d="M 15 -7 L 17 -12" ${st(1.4)}/>
+    ${ground(26, 4)}
+    <rect x="-25" y="-12" width="34" height="16" fill="${M.light}" ${st(1.8)}/>
+    <path d="${range(-24, 8, 2.5).map((v) => `M ${v} -12.6 l 0 -1.6`).join(' ')} M -25 -14.2 L 9 -14.2" ${st(0.6)}/>
+    ${winRow([-22, -17.5, -2.5, 2], -9, 2.4, 3.4)}${winRow([-22, -17.5, -2.5, 2], -3.5, 2.4, 3.4)}
+    ${archWin(-10, 4, 6, 8)}
+    <rect x="-12" y="-25" width="10" height="13" fill="${M.light}" ${st(1.6)}/>
+    <circle cx="-7" cy="-19" r="3.2" fill="#fff" ${st(1)}/>
+    <path d="M -7 -19 L -7 -21.2 M -7 -19 L -5.4 -18.2" ${st(0.7)}/>
+    <path d="M -12.5 -25 L -12.5 -28 Q -7 -33 -1.5 -28 L -1.5 -25 Z" fill="${M.mid}" ${st(1.1)}/>
+    <path d="M -7 -31 L -7 -37" ${st(0.9)}/>
+    <circle cx="-7" cy="-35.5" r="1.7" fill="${M.gold}" ${st(0.7)}/>
+    <rect x="14" y="-1" width="10" height="5" fill="${M.mid}" ${st(1.2)}/>
+    <rect x="18.2" y="-14" width="2.6" height="13" fill="#8a5a36" ${st(1)}/>
+    <g fill="#5e9c4f" ${st(1.3)}><circle cx="15" cy="-17" r="5"/><circle cx="23" cy="-17" r="5"/><circle cx="19" cy="-22" r="6"/></g>
+    <g fill="#e04848"><circle cx="14" cy="-18" r="1.3"/><circle cx="22" cy="-15" r="1.3"/><circle cx="19" cy="-24" r="1.3"/><circle cx="24" cy="-20" r="1.3"/><circle cx="16.5" cy="-22" r="1.3"/></g>
+    <path d="M 13 -1 Q 11.5 -5 12.5 -9 Q 13.5 -12 15.6 -12 Q 17 -10 16.5 -6 L 16 -1 Z" fill="#9a6a44" ${st(1.2)}/>
+    <circle cx="14" cy="-13.4" r="2.6" fill="#9a6a44" ${st(1.1)}/>
+    <circle cx="12.6" cy="-15.6" r="0.9" fill="#9a6a44" ${st(0.6)}/>
+    <path d="M 11.5 -13 l -1.3 0.6" ${st(0.9)}/>
+    <path d="M 16 -9 L 18.5 -13" ${st(1.3)}/>
   </g>${label(x + 30, y + 26, 'Sol', 16)}`,
 
   atocha: (x, y) => `<g transform="translate(${x} ${y})">
-    <path d="M -28 8 L -28 -6 Q 0 -28 28 -6 L 28 8 Z" fill="${M.light}" ${st(2.2)}/>
-    <path d="M -18 8 L -18 -14 M -8 8 L -8 -18 M 4 8 L 4 -18 M 16 8 L 16 -14 M -28 -2 Q 0 -20 28 -2" fill="none" ${st(1)}/>
-    <rect x="22" y="-26" width="9" height="20" fill="${M.mid}" ${st(1.6)}/>
-    <circle cx="26.5" cy="-20" r="2.4" fill="#fff" ${st(1)}/>
+    ${ground(34, 9)}
+    <path d="M -30 8 L -30 -6 Q 0 -30 30 -6 L 30 8 Z" fill="#e1edf9" ${st(2.2)}/>
+    <path d="M -24 -4 Q 0 -24 24 -4 M -16 -2 Q 0 -17 16 -2" fill="none" ${st(0.8)}/>
+    <path d="${[-20, -10, 0, 10, 20].map((v) => `M ${v} 2 L ${v} ${(-6 - 12 * (1 - (v / 30) ** 2)).toFixed(1)}`).join(' ')}" ${st(0.9)}/>
+    <rect x="-30" y="2" width="60" height="6" fill="${M.mid}" ${st(1.4)}/>
+    ${archWin(-25, 8, 5, 5.5)}${archWin(-12, 8, 5, 5.5)}${archWin(7, 8, 5, 5.5)}
+    <rect x="23" y="-28" width="10" height="36" fill="${M.mid}" ${st(1.6)}/>
+    <path d="M 22 -28 L 28 -37 L 34 -28 Z" fill="${M.dark}" ${st(1.2)}/>
+    <circle cx="28" cy="-21" r="2.8" fill="#fff" ${st(1)}/>
+    <path d="M 28 -21 L 28 -22.8 M 28 -21 L 29.3 -21" ${st(0.6)}/>
+    ${winRow([26.6], -13, 2.8, 4, M.light)}${winRow([26.6], -5, 2.8, 4, M.light)}
   </g>${label(x, y + 26, 'Atocha', 14)}`,
 
   retiro: (x, y) => `<g transform="translate(${x} ${y})">
     <ellipse cx="0" cy="4" rx="40" ry="19" fill="#9fd2ee" ${st(2.2)}/>
+    <path d="M -28 2 q 4 -2 8 0 M 14 -2 q 4 -2 8 0 M -6 14 q 4 -2 8 0" fill="none" stroke="#fff" stroke-width="1.1"/>
     <path d="M -14 6 q 7 6 14 0 Z" fill="#fffaf0" ${st(1.4)}/>
+    <path d="M -10 7 l -4 4 M -4 7 l 4 4" ${st(0.8)}/>
     <path d="M 10 12 q 6 5 12 0 Z" fill="#fffaf0" ${st(1.2)}/>
-    <path d="M -34 -22 Q 0 -40 34 -22 L 34 -15 Q 0 -32 -34 -15 Z" fill="${M.light}" ${st(1.8)}/>
-    <path d="M -26 -19 L -26 -26 M -16 -23 L -16 -31 M 16 -23 L 16 -31 M 26 -19 L 26 -26" ${st(1)}/>
-    <rect x="-4" y="-50" width="8" height="30" fill="${M.light}" ${st(1.6)}/>
-    <path d="M -6 -51 L -4 -58 L 5 -58 L 7 -54 L 4 -51 Z" fill="${M.mid}" ${st(1.2)}/>
-    <circle cx="1" cy="-61" r="2" fill="${M.mid}" ${st(1)}/>
+    <path d="M 13 13 l -3 3" ${st(0.8)}/>
+    <path d="M -34 -22 Q 0 -40 34 -22 L 34 -14 Q 0 -32 -34 -14 Z" fill="${M.light}" ${st(1.8)}/>
+    <path d="${range(-30, 30, 4).map((v) => `M ${v} ${(-22 - 9 * (1 - (v / 34) ** 2) + 1.2).toFixed(1)} L ${v} ${(-14 - 9 * (1 - (v / 34) ** 2) - 0.6).toFixed(1)}`).join(' ')}" ${st(0.9)}/>
+    <rect x="-38" y="-28" width="7" height="15" fill="${M.light}" ${st(1.4)}/>
+    <rect x="31" y="-28" width="7" height="15" fill="${M.mid}" ${st(1.4)}/>
+    ${statue(-34.5, -28, 1)}${statue(34.5, -28, 1)}
+    <path d="M -9 -16 L 9 -16 L 7 -20 L -7 -20 Z" fill="${M.mid}" ${st(1.2)}/>
+    <rect x="-5" y="-44" width="10" height="24" fill="${M.light}" ${st(1.6)}/>
+    <rect x="1.5" y="-44" width="3.5" height="24" fill="${M.mid}" opacity=".6"/>
+    <rect x="-6.5" y="-46" width="13" height="2.5" fill="${M.mid}" ${st(1)}/>
+    ${statue(-8.5, -20, 1)}${statue(8.5, -20, 1)}
+    <g transform="translate(0 -46)">
+      <path d="M -4.5 0 L -4.8 -4.5 M -2 0 L -2 -4.5 M 3.4 0 L 3.8 -4.5 M 6 0 L 5.4 -4.5" ${st(1.2)}/>
+      <path d="M -6.5 -6.5 q -3.5 1 -2.6 5.5" fill="none" ${st(1.2)}/>
+      <ellipse cx="0.5" cy="-6.2" rx="6.8" ry="3.3" fill="${M.mid}" ${st(1.2)}/>
+      <path d="M 4.6 -8.4 L 7.4 -13.6 L 10.6 -12.9 L 10.2 -11.2 L 8 -11.3 L 6.8 -7.2 Z" fill="${M.mid}" ${st(1.1)}/>
+      <path d="M 7.6 -13.6 l 0.4 -1.8" ${st(1)}/>
+      <path d="M 0 -8.5 L 0.6 -14" ${st(1.8)}/>
+      <path d="M 0.4 -12.5 L 3.6 -11" ${st(1.1)}/>
+      <circle cx="0.7" cy="-15.8" r="1.6" fill="${M.mid}" ${st(0.9)}/>
+    </g>
     <g transform="translate(58 64)">
-      <path d="M -14 10 L -14 -2 L 14 -2 L 14 10 Z" fill="#e5f3fb" ${st(1.6)}/>
-      <path d="M -8 -2 Q 0 -16 8 -2 Z" fill="#e5f3fb" ${st(1.6)}/>
-      <path d="M -7 -2 L -7 10 M 0 -2 L 0 10 M 7 -2 L 7 10 M -14 4 L 14 4" ${st(0.8)}/>
+      <path d="M -16 10 L -16 -2 L 16 -2 L 16 10 Z" fill="#e5f3fb" ${st(1.6)}/>
+      <path d="M -9 -2 Q 0 -18 9 -2 Z" fill="#e5f3fb" ${st(1.6)}/>
+      <path d="M -4.5 -2 Q -2 -12 0 -13.5 M 4.5 -2 Q 2 -12 0 -13.5 M 0 -13.5 L 0 -17" fill="none" ${st(0.8)}/>
+      <path d="M -11 -2 L -11 10 M -5.5 -2 L -5.5 10 M 0 -2 L 0 10 M 5.5 -2 L 5.5 10 M 11 -2 L 11 10 M -16 4 L 16 4" ${st(0.7)}/>
+      <path d="M -6 10 L -6 3 Q 0 -2 6 3 L 6 10" fill="#cfe7f6" ${st(1)}/>
+      <rect x="-18" y="10" width="36" height="2.5" fill="${M.mid}" ${st(1)}/>
     </g>
   </g>${label(x + 10, y + 42, 'El Retiro', 18)}`,
 
