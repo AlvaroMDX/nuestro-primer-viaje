@@ -182,6 +182,7 @@ const STEPS = [
         logo: 'img/logos/manolo.png',
         name: 'Manolo Bakes', place: 'Plaza de Santa Bárbara, 4',
         blurb: 'Los manolitos, mini cruasanes que se venden al peso. Este local tiene un 8,7 con más de 5.000 reseñas.',
+        carta: [{ src: 'manolo-cebra', cap: 'Manolito cebra' }, { src: 'manolo-biscoff', cap: 'Manolito Biscoff' }, { src: 'manolo-pistacho', cap: 'Manolito pistacho' }, { src: 'manolo-dipnegro', cap: 'Manolito dip negro' }, { src: 'manolo-carta', cap: 'La carta de dulces' }],
       },
       {
         id: 'sangines', emoji: '🍫', x: 414, y: 576, tag: 'Churros',

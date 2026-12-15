@@ -455,7 +455,7 @@ body.summary .controls, body.summary .progress, body.summary #zoomOut { display:
 body.summary .xmas-hint { display: none; }
 
 /* Fotos de la carta */
-.carta-strip { display: flex; gap: 6px; margin-top: 6px; }
+.carta-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .carta-strip img { width: 58px; height: 44px; object-fit: cover; border-radius: 6px; border: 1.5px solid var(--ink); }
 .carta-gal { margin: 4px 0 14px; }
 .carta-title { font-family: var(--hand); font-size: 1.25rem; color: var(--red); margin: 0 0 6px; }
