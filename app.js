@@ -167,7 +167,7 @@
   }
 
   function ghostMark(o) {
-    const src = o.logo || (o.photo && `img/fotos/${o.photo}.jpg?v=3`);
+    const src = o.logo || (o.photo && `img/fotos/${o.photo}.jpg?v=4`);
     if (src) return `<clipPath id="gc-${o.id}"><circle r="14.5"/></clipPath>
       <image href="${src}" x="-14.5" y="-14.5" width="29" height="29" preserveAspectRatio="xMidYMid slice" clip-path="url(#gc-${o.id})"/>`;
     if (o.badge) return `<circle r="14.5" fill="${o.badge.bg}"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="${o.badge.fg}" font-family="Figtree, sans-serif">${o.badge.text.replace(/<br>.*$/, '').replace(/&shy;/g, '')}</text>`;
@@ -201,7 +201,7 @@
     const c = PHOTO_CREDITS[key] || {};
     const caption = c.own ? 'Foto nuestra 📸'
       : `<a href="${c.url}" target="_blank" rel="noopener">Foto: ${c.author} · ${c.license}</a>`;
-    return `<figure class="snap"><img src="img/fotos/${key}.jpg?v=3" alt="" loading="lazy">
+    return `<figure class="snap"><img src="img/fotos/${key}.jpg?v=4" alt="" loading="lazy">
       <figcaption>${caption}</figcaption></figure>`;
   }
 
@@ -209,7 +209,7 @@
   function optionMark(o) {
     if (o.logo) return `<span class="emoji mark"><img src="${o.logo}" alt=""></span>`;
     if (o.badge) return `<span class="emoji mark badge" style="background:${o.badge.bg};color:${o.badge.fg}">${o.badge.text}</span>`;
-    if (o.photo) return `<span class="emoji mark"><img src="img/fotos/${o.photo}.jpg?v=3" alt=""></span>`;
+    if (o.photo) return `<span class="emoji mark"><img src="img/fotos/${o.photo}.jpg?v=4" alt=""></span>`;
     return `<span class="emoji" aria-hidden="true">${o.emoji}</span>`;
   }
 

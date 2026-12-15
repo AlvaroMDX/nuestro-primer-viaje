@@ -243,11 +243,7 @@ const PHOTO_CREDITS = {
   "sangines": {"author": "Chocolatería San Ginés", "license": "chocolateriasangines.com", "url": "https://chocolateriasangines.com"},
   "mallorquina": {"author": "Tamorlan", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Tocinillos_de_cielo-_(La_Mallorquina).jpg"},
   "eci": {"own": true},
-  "mercadillo": {
-    "author": "Enrique Dans",
-    "license": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Nuevos_Ministerios_(Madrid)_01.jpg"
-  },
+  "mercadillo": {"author": "Madrid Happy People", "license": "madridhappypeople.com", "url": "https://www.madridhappypeople.com/ocio-madrid/mercadillo-de-navidad-el-corte-ingles/"},
   "pmayor": {"author": "esmadrid.com", "license": "Madrid Destino", "url": "https://www.esmadrid.com/agenda/navidad-madrid/mercadillos-navidenos"},
   "pespana": {"author": "esmadrid.com", "license": "Madrid Destino", "url": "https://www.esmadrid.com/agenda/navidena-mercadillo-plaza-espana"},
   "palacio": {
