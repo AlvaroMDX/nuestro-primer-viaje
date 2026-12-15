@@ -334,6 +334,21 @@ button { font: inherit; }
 .stub-photo { width: 104px; padding: 5px 5px 14px; transform: rotate(5deg); margin-bottom: 6px; }
 .letter-photo { width: 190px; transform: rotate(-5deg); margin: -88px 0 4px; }
 
+/* ---------- Contraseña ---------- */
+.pw-form { margin-top: 18px; padding-top: 16px; border-top: 2px dashed rgba(59, 42, 26, .25); }
+.pw-label { display: block; font-family: var(--hand); font-size: 1.2rem; margin-bottom: 8px; }
+.pw-row { display: flex; gap: 8px; justify-content: center; }
+.pw-row input {
+  flex: 1; min-width: 0; max-width: 260px; font: inherit; font-size: 1rem; padding: 10px 12px;
+  border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.pw-row input:focus-visible { outline: 3px solid #2f6f8f; outline-offset: 2px; }
+.pw-msg { min-height: 1.3em; margin: 8px 0 0; font-family: var(--hand); font-size: 1.1rem; color: var(--red); }
+.pw-form.wrong .pw-row { animation: shake .4s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.lock.opening .padlock path { transition: transform .5s ease; transform: translateY(-14px) rotate(-18deg); transform-origin: 60px 42px; }
+.lock.opening { transition: opacity .6s ease .5s; opacity: 0; }
+
 /* ---------- Pista: ventana al mapa ---------- */
 .peek-btn { margin-top: 16px; }
 .lock-card { transition: opacity .35s ease, transform .35s ease; }

@@ -577,24 +577,96 @@
     tick();
     setInterval(tick, 1000);
     $('#peekBtn').addEventListener('click', peek);
+    $('#pwForm').addEventListener('submit', tryPassword);
   }
 
-  // Cada pista abre una ventana nítida al mapa sobre una zona que no destripa
-  // las sorpresas (nada del teatro ni de la cena).
-  const PEEK_SPOTS = [{ x: 690, y: 540 }, { x: 790, y: 100 }, { x: 850, y: 640 }];
+  // Solo se guarda el hash: la contraseña no aparece en el código de la página.
+  const PASSWORD_SHA256 = '0445c555d2fda2887f5d14ae3d1996be2b116373bb8a7652d760f39e57c2887a';
+
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function tryPassword(e) {
+    e.preventDefault();
+    const form = $('#pwForm');
+    const input = $('#pw');
+    const ok = !!(window.crypto && crypto.subtle) && (await sha256(input.value.trim())) === PASSWORD_SHA256;
+    if (!ok) {
+      $('#pwMsg').textContent = input.value ? 'Esa no es… prueba otra vez' : 'Escribe la contraseña';
+      form.classList.remove('wrong'); void form.offsetWidth; form.classList.add('wrong');
+      input.select();
+      return;
+    }
+    try { localStorage.setItem(KEY_STORAGE, '1'); } catch (err) { /* sin almacenamiento: vale solo esta vez */ }
+    $('#pwMsg').textContent = '';
+    const lock = $('#lock');
+    lock.classList.add('opening');
+    setTimeout(() => { lock.hidden = true; lock.classList.remove('opening'); startNormal(); }, reduceMotion ? 0 : 1100);
+  }
+
+  // Cada pista abre una ventana nítida a un trozo distinto de la web, elegido al
+  // azar: una zona del mapa, la tarjeta de una parada, las opciones de comida,
+  // el título o el principio de la ruta. Nada del teatro ni de la cena.
+  const PEEK_MAP_SPOTS = [{ x: 690, y: 540 }, { x: 850, y: 640 }, { x: 268, y: 552 }, { x: 200, y: 398 }];
+  const PEEK_STOPS = ['eci', 'mercadillo', 'palacio', 'cibeles', 'puerta', 'sol', 'fuencarral', 'granvia'];
+  const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const PEEK_KINDS = {
+    map() {
+      moveCam(fitBox([pickOne(PEEK_MAP_SPOTS)], 240), 0);
+      return circleOver($('.paper').getBoundingClientRect(), 0.38);
+    },
+    stop() {
+      renderCard(STEPS.findIndex((s) => s.id === pickOne(PEEK_STOPS)), false);
+      return cardCircle();
+    },
+    comida() {
+      renderCard(STEPS.findIndex((s) => s.id === 'comida'), false);
+      return cardCircle(0.75);
+    },
+    title() {
+      const r = $('.topbar').getBoundingClientRect();
+      const brand = $('.brand').getBoundingClientRect();
+      return { x: brand.left + brand.width / 2, y: r.top + r.height / 2, r: Math.max(brand.width * 0.62, 90) };
+    },
+    route() {
+      renderRoute(2, false);
+      moveCam(fitBox(pointsUpTo(2), 120), 0);
+      return circleOver($('.paper').getBoundingClientRect(), 0.42);
+    },
+  };
+  function circleOver(rect, k) {
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, r: Math.min(rect.width, rect.height) * k };
+  }
+  function cardCircle(yShare = 0.5) {
+    card.scrollTop = 0;
+    const r = card.getBoundingClientRect();
+    const cy = r.top + Math.min(r.height * yShare, 260);
+    return { x: r.left + r.width / 2, y: cy, r: Math.min(r.width * 0.62, 300) };
+  }
+  // Tres pistas de tipos distintos, en orden aleatorio.
+  const peekPlan = Object.keys(PEEK_KINDS).sort(() => Math.random() - 0.5).slice(0, 3);
   let peeksUsed = 0;
   let peeking = false;
 
+  function resetBehindLock() {
+    card.innerHTML = '';
+    gPins.innerHTML = '';
+    gStrings.innerHTML = '';
+    shownPins.clear();
+    shownStrings.clear();
+    moveCam(overviewBox(), 0);
+  }
+
   function peek() {
-    if (peeking || peeksUsed >= PEEK_SPOTS.length) return;
+    if (peeking || peeksUsed >= peekPlan.length) return;
     peeking = true;
-    const spot = PEEK_SPOTS[peeksUsed++];
     const lock = $('#lock');
-    const paper = $('.paper').getBoundingClientRect();
-    const maxR = Math.min(paper.width, paper.height) * 0.38;
-    moveCam(fitBox([spot], 240), 0);
-    lock.style.setProperty('--px', `${paper.left + paper.width / 2}px`);
-    lock.style.setProperty('--py', `${paper.top + paper.height / 2}px`);
+    const spot = PEEK_KINDS[peekPlan[peeksUsed++]]();
+    const maxR = spot.r;
+    lock.style.setProperty('--px', `${spot.x}px`);
+    lock.style.setProperty('--py', `${spot.y}px`);
     lock.style.setProperty('--pr', reduceMotion ? `${maxR}px` : '0px');
     lock.classList.add('peeking');
 
@@ -615,8 +687,8 @@
       .then(() => animateR(maxR, 0, 450))
       .then(() => {
         lock.classList.remove('peeking');
-        moveCam(overviewBox(), 0);
-        const left = PEEK_SPOTS.length - peeksUsed;
+        resetBehindLock();
+        const left = peekPlan.length - peeksUsed;
         $('#peekLeft').textContent = left > 0
           ? `Te ${left === 1 ? 'queda 1 pista' : `quedan ${left} pistas`}.`
           : 'No quedan más pistas. Toca esperar ♥';
@@ -633,6 +705,12 @@
   } else if (isLocked(params)) {
     showLock();
   } else {
+    startNormal();
+  }
+
+  function startNormal() {
+    resetBehindLock();
+    $('#intro').hidden = false;
     $('#countdown').textContent = countdownText();
     renderCard(0, false);
     renderNav();

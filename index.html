@@ -92,6 +92,14 @@
       </div>
       <button id="peekBtn" class="btn ghost peek-btn" type="button">🔍 Pista</button>
       <p id="peekLeft" class="lock-hint">Tienes 3 pistas: cada una enseña un trocito durante unos segundos.</p>
+      <form id="pwForm" class="pw-form" autocomplete="off">
+        <label for="pw" class="pw-label">¿Sabes la contraseña?</label>
+        <div class="pw-row">
+          <input id="pw" type="password" placeholder="Contraseña" spellcheck="false" autocapitalize="off">
+          <button class="btn primary" type="submit">Abrir 🔓</button>
+        </div>
+        <p id="pwMsg" class="pw-msg" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
