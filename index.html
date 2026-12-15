@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuestro primer viaje</title>
+  <meta name="description" content="Madrid, 26 de diciembre de 2026. Ainhoa y Álvaro.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Gochi+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="brand">Nuestro primer viaje</h1>
+      <p class="brand-sub">Ainhoa &amp; Álvaro · Madrid · 26.12.2026</p>
+    </header>
+
+    <main class="stage">
+      <div class="board">
+        <div class="paper">
+          <span class="tape tape-a" aria-hidden="true"></span>
+          <span class="tape tape-b" aria-hidden="true"></span>
+          <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+               viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img"
+               aria-label="Mapa ilustrado de Madrid con el recorrido del viaje">
+            <g id="base"></g>
+            <g id="strings"></g>
+            <g id="ghosts"></g>
+            <g id="pins"></g>
+          </svg>
+          <button id="zoomOut" class="map-btn" type="button" aria-label="Ver el mapa entero">⤢ Ver todo</button>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="progress" aria-hidden="true">
+          <span id="stepCount"></span>
+          <div class="bar"><i id="barFill"></i></div>
+        </div>
+        <article id="card" class="card" aria-live="polite"></article>
+        <nav class="controls" aria-label="Recorrido">
+          <button id="prev" class="btn ghost" type="button">← Anterior</button>
+          <button id="next" class="btn primary" type="button">Siguiente →</button>
+        </nav>
+      </aside>
+    </main>
+  </div>
+
+  <section id="intro" class="overlay intro" aria-labelledby="introTitle">
+    <div class="ticket">
+      <div class="ticket-main">
+        <p class="ticket-kicker">Billete para dos · ida y vuelta</p>
+        <h2 id="introTitle" class="ticket-title">Nuestro primer viaje</h2>
+        <p class="ticket-names">Ainhoa <span>&amp;</span> Álvaro</p>
+        <dl class="ticket-meta">
+          <div><dt>Destino</dt><dd>Madrid</dd></div>
+          <div><dt>Fecha</dt><dd>Sáb 26 dic</dd></div>
+          <div><dt>Salida</dt><dd>08:15</dd></div>
+          <div><dt>Paradas</dt><dd id="stopCount">16</dd></div>
+        </dl>
+        <p id="countdown" class="countdown"></p>
+        <button id="start" class="btn primary big" type="button">Empezar el viaje ✦</button>
+      </div>
+      <div class="ticket-stub" aria-hidden="true">
+        <span class="stub-label">Asiento</span>
+        <span class="stub-seat">A & Á</span>
+        <span class="barcode"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="finale" class="overlay finale" hidden aria-labelledby="finaleTitle">
+    <div class="hearts" aria-hidden="true"></div>
+    <div class="finale-card">
+      <p class="ticket-kicker">Ruta completa</p>
+      <h2 id="finaleTitle" class="finale-title">Este es nuestro primer viaje</h2>
+      <p class="finale-text">Escanea el código para llevarte el mapa y el itinerario en PDF.</p>
+      <div id="qr" class="qr"></div>
+      <div class="finale-actions">
+        <button id="pdfBtn" class="btn primary" type="button">Descargar PDF</button>
+        <a id="summaryLink" class="btn ghost" href="#">Ver resumen</a>
+        <button id="again" class="btn ghost" type="button">Repasar el mapa</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="data.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

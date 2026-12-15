@@ -1,0 +1,200 @@
+// Itinerario del 26 de diciembre. Las coordenadas son del mapa ilustrado (0-1000),
+// no geográficas: el norte (Castellana) está comprimido para que quepa en pantalla.
+const TRIP = {
+  title: 'Nuestro primer viaje',
+  couple: 'Ainhoa & Álvaro',
+  dateLabel: 'Madrid · sábado 26 de diciembre de 2026',
+  date: '2026-12-26T08:15:00',
+};
+
+const STEPS = [
+  {
+    id: 'salida', time: '08:15', emoji: '🚗', x: 955, y: 950,
+    title: 'Salimos hacia Madrid',
+    place: 'Villarejo de Salvanés → Metro Rivas Futura (L9)',
+    desc: 'Coche hasta Rivas Futura y de ahí en metro. Calculad una hora larga hasta Nuevos Ministerios.',
+    tips: [
+      'L9 dirección Madrid (según el día toca cambiar de tren en Puerta de Arganda), cambio en Avenida de América a la L6 y bajada en Nuevos Ministerios.',
+      'Rivas no está en la zona A: sacad billete combinado o un abono que cubra la zona B1.',
+      'Dejad el coche cerca de la estación: a la vuelta el Uber os deja ahí.',
+    ],
+  },
+  {
+    id: 'eci', time: '10:00', emoji: '🛍️', x: 690, y: 118,
+    title: 'El Corte Inglés de Castellana',
+    place: 'Nuevos Ministerios · Raimundo Fernández Villaverde, 79',
+    desc: 'Abre a las 10:00. Desayuno tranquilo y vuelta por la planta de Navidad y la decoración antes de que se llene.',
+    tips: ['Los sábados de diciembre se llena a partir de mediodía: mejor a primera hora.'],
+  },
+  {
+    id: 'mercadillo', time: '12:00', emoji: '🎪', x: 728, y: 142,
+    title: 'Mercadillo navideño de Nuevos Ministerios',
+    place: 'Explanada de El Corte Inglés de Castellana',
+    desc: 'Abre justo a las 12:00 y es el mercadillo más gastronómico de Madrid: food trucks, casetas de regalos y espectáculo de luces. Buen sitio para un aperitivo antes de bajar al centro.',
+    tips: ['Entrada libre.', 'El estadio Bernabéu queda a 10 minutos andando, por si os apetece una foto.'],
+  },
+  {
+    id: 'mercado2', time: '13:15', emoji: '🎄', choice: true,
+    title: 'Segundo mercadillo',
+    question: '¿A cuál vamos?',
+    options: [
+      {
+        id: 'pmayor', emoji: '🎄', x: 402, y: 615, tag: 'El clásico', place: 'Plaza Mayor',
+        name: 'Mercado de Navidad de la Plaza Mayor',
+        blurb: 'Más de cien casetas con figuritas de belén, adornos y artículos de broma, rodeadas por los soportales.',
+        how: 'Cercanías C3/C4 de Nuevos Ministerios a Sol (8 min) y 3 min andando.',
+      },
+      {
+        id: 'pespana', emoji: '✨', x: 300, y: 428, tag: 'El nuevo', place: 'Plaza de España',
+        name: 'La Navideña, Plaza de España',
+        blurb: 'Más amplio y moderno, junto a los Jardines de Sabatini. Sábados de 10:00 a 22:00.',
+        how: 'Metro L10 directo de Nuevos Ministerios a Plaza de España (10 min).',
+      },
+    ],
+  },
+  {
+    id: 'comida', time: '14:30', emoji: '🍽️', choice: true, filters: true,
+    title: 'Comida',
+    question: '¿Dónde comemos?',
+    note: 'Precios orientativos por persona: $ hasta 15 €, $$ 15-30 €, $$$ más de 40 €.',
+    options: [
+      {
+        id: 'fiveguys', emoji: '🍔', x: 444, y: 484, price: '$$', type: 'Hamburguesa',
+        name: 'Five Guys Gran Vía', place: 'Gran Vía, 44',
+        blurb: 'Hamburguesas y patatas a lo grande, en plena Gran Vía. Sin reserva y rápido.',
+      },
+      {
+        id: 'casarua', emoji: '🥖', x: 398, y: 634, price: '$', type: 'Castiza',
+        name: 'Casa Rúa', place: 'C/ Ciudad Rodrigo, 3',
+        blurb: 'El bocadillo de calamares de toda la vida, pegado a la Plaza Mayor. Barato y rápido, en barra.',
+      },
+      {
+        id: 'sanmiguel', emoji: '🫒', x: 374, y: 618, price: '$$', type: 'Mediterránea',
+        name: 'Mercado de San Miguel', place: 'Plaza de San Miguel',
+        blurb: 'Mercado de hierro y cristal lleno de puestos: croquetas, jamón, ostras, pinchos. Se pica de varios sitios.',
+      },
+      {
+        id: 'kagura', emoji: '🍜', x: 370, y: 590, price: '$$', type: 'Asiática',
+        name: 'Ramen Kagura', place: 'C/ de las Fuentes, 1 (Ópera)',
+        blurb: 'Ramen japonés con muy buenas reseñas. Suele haber cola: apuntaos nada más llegar.',
+      },
+      {
+        id: 'botin', emoji: '🍖', x: 396, y: 662, price: '$$$', type: 'Castiza',
+        name: 'Restaurante Botín', place: 'C/ de Cuchilleros, 17',
+        blurb: 'El restaurante más antiguo del mundo según el Guinness (1725). Cochinillo y cordero asado. Hay que reservar.',
+      },
+    ],
+  },
+  {
+    id: 'palacio', time: '16:00', emoji: '👑', x: 268, y: 552,
+    title: 'Palacio Real y la Almudena',
+    place: 'Plaza de Oriente · Calle Bailén',
+    desc: 'Paseo por la Plaza de Oriente, la fachada del Palacio Real y la catedral de la Almudena, que están una frente a otra. Por fuera es suficiente: entrar lleva hora y media larga.',
+    tips: ['Desde los Jardines de Sabatini, al lado, se ve el palacio entero.'],
+  },
+  {
+    id: 'atardecer', time: '17:30', emoji: '🌅', choice: true,
+    title: 'Atardecer',
+    question: '¿Dónde vemos ponerse el sol? (17:58)',
+    options: [
+      {
+        id: 'debod', emoji: '🌅', x: 200, y: 398, tag: 'Gratis', place: 'Parque del Oeste, C/ Ferraz, 1',
+        name: 'Templo de Debod',
+        blurb: 'Un templo egipcio de verdad, con el sol cayendo detrás de la Casa de Campo. El atardecer más famoso de Madrid.',
+        how: '15 min andando desde el Palacio.',
+      },
+      {
+        id: 'circulo', emoji: '🏙️', x: 598, y: 542, tag: 'Con entrada', place: 'C/ de Alcalá, 42',
+        name: 'Azotea del Círculo de Bellas Artes',
+        blurb: 'Vistas de 360° sobre Gran Vía y el edificio Metrópolis, con algo de beber. Se paga entrada: mirad horario y precio antes.',
+        how: '25 min andando o metro de Ópera a Sevilla.',
+      },
+    ],
+  },
+  {
+    id: 'granvia', time: '18:20', emoji: '💡', x: 430, y: 493,
+    title: 'Gran Vía y el letrero de Schweppes',
+    place: 'Plaza de Callao',
+    desc: 'Ya de noche, Gran Vía con las luces de Navidad encendidas. En Callao está el edificio Carrión con su letrero luminoso de Schweppes: foto obligada desde la esquina de la plaza.',
+    tips: ['Es la misma calle del teatro: a las 20:45 volvemos aquí.'],
+  },
+  {
+    id: 'sol', time: '18:45', emoji: '🐻', x: 478, y: 579,
+    title: 'Puerta del Sol',
+    place: 'Puerta del Sol',
+    desc: 'El reloj de las campanadas, el kilómetro cero, el Oso y el Madroño y el gran árbol de Navidad iluminado.',
+    tips: ['La placa del km 0 está en el suelo, frente a la Real Casa de Correos.'],
+  },
+  {
+    id: 'cibeles', time: '19:05', emoji: '⛲', x: 681, y: 518,
+    title: 'Cibeles',
+    place: 'Plaza de Cibeles',
+    desc: 'Calle de Alcalá abajo, con sus luces, hasta la fuente de Cibeles con el palacio iluminado detrás.',
+    tips: ['El edificio Metrópolis, en el cruce de Alcalá con Gran Vía, queda de camino.'],
+  },
+  {
+    id: 'puerta', time: '19:15', emoji: '🏛️', x: 766, y: 501,
+    title: 'Puerta de Alcalá',
+    place: 'Plaza de la Independencia',
+    desc: 'Ahí está, ahí está... iluminada de noche, a dos pasos de Cibeles y de la entrada del Retiro.',
+    tips: [],
+  },
+  {
+    id: 'merienda', time: '19:35', emoji: '☕', choice: true,
+    title: 'Merienda',
+    question: '¿Dónde merendamos?',
+    options: [
+      {
+        id: 'starbucks', emoji: '☕', x: 500, y: 486, tag: 'Lo de siempre',
+        name: 'Starbucks', place: 'Hay varios por Gran Vía y Fuencarral',
+        blurb: 'Un café de Navidad para entrar en calor antes de las tiendas.',
+      },
+      {
+        id: 'manolo', emoji: '🥐', x: 624, y: 327, tag: 'Manolitos',
+        name: 'Manolo Bakes', place: 'Plaza de Santa Bárbara, 4',
+        blurb: 'Los manolitos, mini cruasanes que se venden al peso. Este local tiene un 8,7 con más de 5.000 reseñas.',
+      },
+      {
+        id: 'sangines', emoji: '🍫', x: 414, y: 576, tag: 'Churros',
+        name: 'Chocolatería San Ginés', place: 'Pasadizo de San Ginés, 5',
+        blurb: 'Chocolate con churros desde 1894, en un pasadizo junto a Sol. Hay cola, pero va rápida.',
+      },
+      {
+        id: 'framboise', emoji: '🍰', x: 634, y: 392, tag: 'Pastelería',
+        name: 'Mamá Framboise', place: 'C/ Fernando VI, 23 (Chueca)',
+        blurb: 'Pastelería francesa con tartas y macarons, buena para sentarse un rato.',
+      },
+    ],
+  },
+  {
+    id: 'fuencarral', time: '19:55', emoji: '🛍️', x: 526, y: 420,
+    title: 'Calle Fuencarral',
+    place: 'De Gran Vía hacia Tribunal',
+    desc: 'Tiendas de ropa y zapatillas, con Malasaña a un lado y Chueca al otro. Las tiendas suelen cerrar sobre las 21:00, así que es buen momento.',
+    tips: ['A las 20:35 hay que bajar hacia el teatro: son 10 minutos andando.'],
+  },
+  {
+    id: 'reyleon', time: '21:00', emoji: '🦁', x: 362, y: 444,
+    title: 'El Rey León',
+    place: 'Teatro Lope de Vega · Gran Vía, 55',
+    desc: 'Las entradas ya están compradas. Llegad sobre las 20:30 para entrar sin prisas. Dura unas dos horas y media con el descanso.',
+    tips: ['Llevad las entradas descargadas en el móvil.'],
+  },
+  {
+    id: 'hipnotico', time: '23:45', emoji: '🌀', x: 751, y: 233,
+    title: 'Cena en Hipnótico',
+    place: 'Paseo de la Castellana, 43',
+    desc: 'Cena con espectáculo y cocina mediterránea. Al salir del teatro, Uber hasta la Castellana (10-15 min): pedidlo nada más acabar la función, porque a esa hora sale toda Gran Vía a la vez.',
+    tips: [
+      'Piden ir smart casual: si vais todo el día en zapatillas, llevad algo para cambiaros.',
+      'El Uber pasa por Cibeles iluminada.',
+    ],
+  },
+  {
+    id: 'vuelta', time: '01:30', emoji: '🌙', x: 925, y: 968,
+    title: 'Vuelta a casa',
+    place: 'Uber → Rivas Futura → Villarejo',
+    desc: 'Uber hasta Rivas Futura (unos 25 minutos) para recoger el coche.',
+    tips: ['Plan B: búho N301 desde Atocha (1:40 y 3:20, todos los días) hasta la parada Rivas Futura.'],
+  },
+];
