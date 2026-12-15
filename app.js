@@ -613,12 +613,20 @@
   const PEEK_STOPS = ['eci', 'mercadillo', 'palacio', 'cibeles', 'puerta', 'sol', 'fuencarral', 'granvia'];
   const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const PEEK_KINDS = {
+    ticket() {
+      // Una foto del billete, no el billete real: se ve pero no da acceso.
+      const img = $('#peekTicket');
+      img.hidden = false;
+      const r = img.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.hypot(r.width, r.height) / 2 + 12 };
+    },
     map() {
       moveCam(fitBox([pickOne(PEEK_MAP_SPOTS)], 240), 0);
       return circleOver($('.paper').getBoundingClientRect(), 0.38);
     },
     stop() {
-      renderCard(STEPS.findIndex((s) => s.id === pickOne(PEEK_STOPS)), false);
+      const id = pickOne(PEEK_STOPS);
+      renderCard(STEPS.findIndex((s) => s.id === id), false);
       return cardCircle();
     },
     comida() {
@@ -645,12 +653,14 @@
     const cy = r.top + Math.min(r.height * yShare, 260);
     return { x: r.left + r.width / 2, y: cy, r: Math.min(r.width * 0.62, 300) };
   }
-  // Tres pistas de tipos distintos, en orden aleatorio.
-  const peekPlan = Object.keys(PEEK_KINDS).sort(() => Math.random() - 0.5).slice(0, 3);
+  // Tres pistas de tipos distintos en orden aleatorio; el billete siempre sale.
+  const shuffle = (arr) => arr.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((p) => p[1]);
+  const peekPlan = shuffle(['ticket', ...shuffle(Object.keys(PEEK_KINDS).filter((k) => k !== 'ticket')).slice(0, 2)]);
   let peeksUsed = 0;
   let peeking = false;
 
   function resetBehindLock() {
+    $('#peekTicket').hidden = true;
     card.innerHTML = '';
     gPins.innerHTML = '';
     gStrings.innerHTML = '';
