@@ -167,7 +167,7 @@
   }
 
   function ghostMark(o) {
-    const src = o.logo || (o.photo && `img/fotos/${o.photo}.jpg?v=4`);
+    const src = o.logo || (o.photo && `img/fotos/${o.photo}.jpg?v=5`);
     if (src) return `<clipPath id="gc-${o.id}"><circle r="14.5"/></clipPath>
       <image href="${src}" x="-14.5" y="-14.5" width="29" height="29" preserveAspectRatio="xMidYMid slice" clip-path="url(#gc-${o.id})"/>`;
     if (o.badge) return `<circle r="14.5" fill="${o.badge.bg}"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="${o.badge.fg}" font-family="Figtree, sans-serif">${o.badge.text.replace(/<br>.*$/, '').replace(/&shy;/g, '')}</text>`;
@@ -196,12 +196,12 @@
   }
 
   // ---------- Tarjeta ----------
-  function photoHtml(key) {
+  function photoHtml(key, short = false) {
     if (!key) return '';
     const c = PHOTO_CREDITS[key] || {};
     const caption = c.own ? 'Foto nuestra 📸'
-      : `<a href="${c.url}" target="_blank" rel="noopener">Foto: ${c.author} · ${c.license}</a>`;
-    return `<figure class="snap"><img src="img/fotos/${key}.jpg?v=4" alt="" loading="lazy">
+      : `<a href="${c.url}" target="_blank" rel="noopener">Foto: ${c.author}${short ? '' : ` · ${c.license}`}</a>`;
+    return `<figure class="snap"><img src="img/fotos/${key}.jpg?v=5" alt="" loading="lazy">
       <figcaption>${caption}</figcaption></figure>`;
   }
 
@@ -209,7 +209,7 @@
   function optionMark(o) {
     if (o.logo) return `<span class="emoji mark"><img src="${o.logo}" alt=""></span>`;
     if (o.badge) return `<span class="emoji mark badge" style="background:${o.badge.bg};color:${o.badge.fg}">${o.badge.text}</span>`;
-    if (o.photo) return `<span class="emoji mark"><img src="img/fotos/${o.photo}.jpg?v=4" alt=""></span>`;
+    if (o.photo) return `<span class="emoji mark"><img src="img/fotos/${o.photo}.jpg?v=5" alt=""></span>`;
     return `<span class="emoji" aria-hidden="true">${o.emoji}</span>`;
   }
 
@@ -265,7 +265,7 @@
         ${chosen ? '' : '<p class="pick-hint">Elige una opción aquí o tocando su marca en el mapa.</p>'}`;
     } else {
       html += `<h2>${s.emoji} ${s.title}</h2>
-        ${photoHtml(s.photo)}
+        ${s.photo2 ? `<div class="snaps">${photoHtml(s.photo, true)}${photoHtml(s.photo2, true)}</div>` : photoHtml(s.photo)}
         <p class="place">📍 ${s.place}</p>
         <p class="desc">${s.desc}</p>
         ${s.tips.length ? `<ul class="tips">${s.tips.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}`;
@@ -279,6 +279,8 @@
     }
 
     card.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => choose(s, b.dataset.opt)));
+    card.querySelectorAll('.snap img').forEach((img) => img.addEventListener('click', () =>
+      openPhoto(img.src, s.choice ? (resolve(i)?.name || s.title) : s.title, '')));
     card.querySelectorAll('.carta-thumb').forEach((b) => b.addEventListener('click', () =>
       openPhoto(b.dataset.src, b.dataset.cap, resolve(i)?.name || '')));
     card.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {

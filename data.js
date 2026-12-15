@@ -34,6 +34,7 @@ const STEPS = [
   {
     id: 'mercadillo', time: '12:00', emoji: '🎪', x: 728, y: 142,
     photo: 'mercadillo',
+    photo2: 'mercadillo-fachada',
     title: 'Mercadillo navideño de Nuevos Ministerios',
     place: 'Explanada de El Corte Inglés de Castellana',
     desc: 'Abre justo a las 12:00 y es el mercadillo más gastronómico de Madrid: food trucks, casetas de regalos y espectáculo de luces. Buen sitio para un aperitivo antes de bajar al centro.',
@@ -243,6 +244,7 @@ const PHOTO_CREDITS = {
   "sangines": {"author": "Chocolatería San Ginés", "license": "chocolateriasangines.com", "url": "https://chocolateriasangines.com"},
   "mallorquina": {"author": "Tamorlan", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Tocinillos_de_cielo-_(La_Mallorquina).jpg"},
   "eci": {"own": true},
+  "mercadillo-fachada": {"author": "Madrid Happy People", "license": "madridhappypeople.com", "url": "https://www.madridhappypeople.com/ocio-madrid/mercadillo-de-navidad-el-corte-ingles/"},
   "mercadillo": {"author": "Madrid Happy People", "license": "madridhappypeople.com", "url": "https://www.madridhappypeople.com/ocio-madrid/mercadillo-de-navidad-el-corte-ingles/"},
   "pmayor": {"author": "esmadrid.com", "license": "Madrid Destino", "url": "https://www.esmadrid.com/agenda/navidad-madrid/mercadillos-navidenos"},
   "pespana": {"author": "esmadrid.com", "license": "Madrid Destino", "url": "https://www.esmadrid.com/agenda/navidena-mercadillo-plaza-espana"},
@@ -256,11 +258,7 @@ const PHOTO_CREDITS = {
     "license": "CC BY-SA 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Templo_de_Debod_in_Madrid.jpg"
   },
-  "circulo": {
-    "author": "Luis García (Zaqarbal)",
-    "license": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:C%C3%ADrculo_de_Bellas_Artes_(Madrid)_06.jpg"
-  },
+  "circulo": {"author": "Azotea del Círculo", "license": "azoteadelcirculo.com", "url": "https://www.azoteadelcirculo.com/"},
   "granvia": {
     "author": "Alfredo Urdaci / PromoMadrid",
     "license": "CC BY-SA 2.0",

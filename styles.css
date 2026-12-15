@@ -489,3 +489,10 @@ body.summary .xmas-hint { display: none; }
   box-shadow: 0 2px 0 var(--ink);
 }
 @media (prefers-reduced-motion: reduce) { .xmas-glow, .pb-card { animation: none; } }
+
+/* Dos fotos juntas, como dos polaroids */
+.snaps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 14px; }
+.snaps .snap { margin: 0; }
+.snaps .snap:nth-child(2) { transform: rotate(1.2deg) translateY(4px); }
+.snaps .snap img { aspect-ratio: 4 / 3; }
+.snap img { cursor: zoom-in; }
