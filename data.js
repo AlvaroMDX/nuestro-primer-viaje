@@ -85,7 +85,7 @@ const STEPS = [
         logo: 'img/logos/sanmiguel.png',
         name: 'Mercado de San Miguel', place: 'Plaza de San Miguel',
         blurb: 'Mercado de hierro y cristal lleno de puestos: croquetas, jamón, ostras, pinchos. Se pica de varios sitios.',
-        carta: [{ src: 'sanmiguel-1', cap: 'Banderillas' }, { src: 'sanmiguel-2', cap: 'Montaditos' }],
+        carta: [{ src: 'sanmiguel-ostras', cap: 'Ostras' }, { src: 'sanmiguel-gildas', cap: 'Gildas' }, { src: 'sanmiguel-2', cap: 'Montaditos' }],
       },
       {
         id: 'kagura', emoji: '🍜', x: 370, y: 590, price: '$$', type: 'Asiática',
@@ -247,16 +247,8 @@ const PHOTO_CREDITS = {
     "license": "CC BY 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Nuevos_Ministerios_(Madrid)_01.jpg"
   },
-  "pmayor": {
-    "author": "Ludovic Delot",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_(Madrid)_-_Night_view_during_the_Christmas_market,_November_2026.jpg"
-  },
-  "pespana": {
-    "author": "Carlos Delgado",
-    "license": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_de_Madrid_-_02.jpg"
-  },
+  "pmayor": {"author": "esmadrid.com", "license": "Madrid Destino", "url": "https://www.esmadrid.com/agenda/navidad-madrid/mercadillos-navidenos"},
+  "pespana": {"author": "esmadrid.com", "license": "Madrid Destino", "url": "https://www.esmadrid.com/agenda/navidena-mercadillo-plaza-espana"},
   "palacio": {
     "author": "Tim Adams",
     "license": "CC BY-SA 4.0",
