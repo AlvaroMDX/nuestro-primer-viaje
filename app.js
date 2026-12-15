@@ -294,8 +294,16 @@
     qr.make();
     $('#qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
     $('#summaryLink').href = url;
+    $('#dedicationCard').hidden = false;
+    $('#qrCard').hidden = true;
     $('#finale').hidden = false;
     throwHearts();
+    $('#toQr').focus();
+  }
+
+  function showQrCard() {
+    $('#dedicationCard').hidden = true;
+    $('#qrCard').hidden = false;
     $('#pdfBtn').focus();
   }
 
@@ -404,10 +412,16 @@
         y += 2.4;
       }
 
-      doc.setFont('helvetica', 'italic');
-      doc.setFontSize(7.5);
-      doc.setTextColor(107, 86, 64);
-      doc.text('Rey León 21:00 · Hipnótico 23:45 (smart casual) · Vuelta en Uber a Rivas Futura', 194, 204);
+      doc.setDrawColor(200, 16, 46);
+      doc.setLineWidth(0.3);
+      doc.line(194, y + 1, 288, y + 1);
+      doc.setFont('times', 'italic');
+      doc.setFontSize(9.5);
+      doc.setTextColor(59, 42, 26);
+      const quote = doc.splitTextToSize(`«${TRIP.dedication}»`, 94);
+      doc.text(quote, 194, y + 6);
+      doc.setTextColor(200, 16, 46);
+      doc.text(`${TRIP.signature}`, 288, y + 6 + quote.length * 4, { align: 'right' });
 
       doc.save('nuestro-primer-viaje.pdf');
     } catch (err) {
@@ -440,6 +454,7 @@
     card.innerHTML = `<p class="card-num">Madrid · sábado 26 de diciembre</p>
       <h2>Nuestro primer viaje</h2>
       <p class="place">Ainhoa &amp; Álvaro</p>
+      <p class="dedication-quote">«${TRIP.dedication}»<br><span style="color:#c8102e">${TRIP.signature} ♥</span></p>
       <ol class="legend">${items}</ol>
       <div class="finale-actions">
         <button id="pdfBtn2" class="btn primary" type="button">Descargar PDF</button>
@@ -483,8 +498,12 @@
   $('#start').addEventListener('click', start);
   $('#pdfBtn').addEventListener('click', (e) => buildPdf(e.currentTarget));
   $('#again').addEventListener('click', () => { $('#finale').hidden = true; nextBtn.focus(); });
+  $('#toQr').addEventListener('click', showQrCard);
+  $('#dedicationText').textContent = TRIP.dedication;
+  $('#dedicationSign').textContent = TRIP.signature;
 
   document.addEventListener('keydown', (e) => {
+    if (!$('#lock').hidden) return;
     if (!$('#intro').hidden) { if (e.key === 'Enter') start(); return; }
     if (!$('#finale').hidden) { if (e.key === 'Escape') $('#finale').hidden = true; return; }
     if (document.body.classList.contains('summary')) return;
@@ -498,10 +517,47 @@
     moveCam(target, 0);
   });
 
+  // ---------- Candado hasta el día de la presentación ----------
+  // Quien abra la web con ?llave=hakuna-matata entra antes de tiempo, y el navegador
+  // lo recuerda. No es seguridad de verdad: solo evita que se vea el plan por accidente.
+  const SECRET_KEY = 'hakuna-matata';
+  const KEY_STORAGE = 'npv-llave';
+
+  function isLocked(params) {
+    if (Date.now() >= new Date(TRIP.unlockAt).getTime()) return false;
+    if (params.get('llave') === SECRET_KEY) {
+      try { localStorage.setItem(KEY_STORAGE, '1'); } catch (e) { /* sin almacenamiento: vale solo esta vez */ }
+      history.replaceState(null, '', location.pathname);
+      return false;
+    }
+    try { return localStorage.getItem(KEY_STORAGE) !== '1'; } catch (e) { return true; }
+  }
+
+  function showLock() {
+    $('#intro').hidden = true;
+    $('#lock').hidden = false;
+    requestAnimationFrame(() => moveCam(overviewBox(), 0));
+    const target = new Date(TRIP.unlockAt).getTime();
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const left = Math.max(0, target - Date.now());
+      if (left === 0) { location.reload(); return; }
+      const s = Math.floor(left / 1000);
+      $('#cdD').textContent = pad(Math.floor(s / 86400));
+      $('#cdH').textContent = pad(Math.floor((s % 86400) / 3600));
+      $('#cdM').textContent = pad(Math.floor((s % 3600) / 60));
+      $('#cdS').textContent = pad(s % 60);
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
   // ---------- Arranque ----------
   const params = new URLSearchParams(location.search);
   if (params.has('resumen')) {
     startSummary(params);
+  } else if (isLocked(params)) {
+    showLock();
   } else {
     $('#countdown').textContent = countdownText();
     renderCard(0, false);
