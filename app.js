@@ -553,6 +553,11 @@
 
   function isLocked(params) {
     if (Date.now() >= new Date(TRIP.unlockAt).getTime()) return false;
+    if (params.get('llave') === 'cerrar') {
+      try { localStorage.removeItem(KEY_STORAGE); } catch (e) { /* nada que borrar */ }
+      history.replaceState(null, '', location.pathname);
+      return true;
+    }
     if (params.get('llave') === SECRET_KEY) {
       try { localStorage.setItem(KEY_STORAGE, '1'); } catch (e) { /* sin almacenamiento: vale solo esta vez */ }
       history.replaceState(null, '', location.pathname);
